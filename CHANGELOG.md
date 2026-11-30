@@ -6,6 +6,17 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.4.0] - 2026-11-29
+
+### Añadido
+- Cuatro certificados de Coursera: Power BI y Copilot en Excel (Microsoft), contenedores con Docker, Kubernetes y OpenShift (IBM), y MCP con n8n (LearnKartS). Sin PDF en el repositorio: cada uno enlaza a su verificación en Coursera, en otra pestaña.
+- Bloque desplegable **«Google Cloud: bases de datos en la nube»**, cerrado por defecto, con 5 cursos de Cloud SQL para PostgreSQL y Cloud Spanner y su verificación. No presenta la certificación de Database Engineer, que no se tiene.
+- Pruebas del orden de la sección, de la verificación por enlace y del bloque.
+
+### Cambiado
+- Los certificados del SENA pasan al final de la sección.
+- «Certificaciones» en las estadísticas pasa de 10 a 19, y una prueba exige que coincida con lo que muestra la sección.
+
 ## [1.3.0] - 2026-11-21
 
 ### Añadido
@@ -108,7 +119,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.3.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.2.4...v1.3.0
 [1.2.4]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.2.2...v1.2.3
