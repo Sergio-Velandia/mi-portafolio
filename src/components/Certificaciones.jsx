@@ -1,6 +1,6 @@
 import "../App.css";
-import { FaFilePdf, FaGraduationCap, FaAward, FaLaptopCode } from "react-icons/fa";
-import { SiGoogle, SiPostman } from "react-icons/si";
+import { FaFilePdf, FaGraduationCap, FaAward, FaLaptopCode, FaMicrosoft, FaExternalLinkAlt } from "react-icons/fa";
+import { SiGoogle, SiPostman, SiDocker, SiN8N } from "react-icons/si";
 import { useLang, formatMonth } from "../i18n";
 
 const certsData = [
@@ -67,6 +67,40 @@ const certsData = [
     iconType: "award",
     isDestacada: false,
   },
+  // Coursera: sin PDF en el repositorio. La prueba es el enlace de verificación,
+  // que lleva el nombre del titular.
+  {
+    title: "Data Analysis and Visualization with Power BI",
+    issuer: "Microsoft · Coursera",
+    date: "2026-11",
+    verify: "https://coursera.org/verify/YR507CGAZWDH",
+    iconType: "microsoft",
+    isDestacada: false,
+  },
+  {
+    title: "Advanced Data Analysis & Visualization with Copilot in Excel",
+    issuer: "Microsoft · Coursera",
+    date: "2026-11",
+    verify: "https://coursera.org/verify/BT8YG96MRJZ3",
+    iconType: "microsoft",
+    isDestacada: false,
+  },
+  {
+    title: "Introduction to Containers w/ Docker, Kubernetes & OpenShift",
+    issuer: "IBM · Coursera",
+    date: "2026-08",
+    verify: "https://coursera.org/verify/7NCQV61HPVNC",
+    iconType: "docker",
+    isDestacada: false,
+  },
+  {
+    title: "Build MCP Automation Projects with n8n: Connect AI Clients",
+    issuer: "LearnKartS · Coursera",
+    date: "2026-08",
+    verify: "https://coursera.org/verify/ZQSFTKR9SSNU",
+    iconType: "n8n",
+    isDestacada: false,
+  },
   // SENA, al final de la sección
   {
     title: "Construcción de Bases de Datos con MySQL",
@@ -105,13 +139,38 @@ const ICONS_MAP = {
   google: <SiGoogle className="icono-emisor" aria-hidden="true" />,
   sena: <FaGraduationCap className="icono-emisor" aria-hidden="true" />,
   postman: <SiPostman className="icono-emisor" aria-hidden="true" />,
-  award: <FaAward className="icono-emisor" aria-hidden="true" />
+  award: <FaAward className="icono-emisor" aria-hidden="true" />,
+  microsoft: <FaMicrosoft className="icono-emisor" aria-hidden="true" />,
+  docker: <SiDocker className="icono-emisor" aria-hidden="true" />,
+  n8n: <SiN8N className="icono-emisor" aria-hidden="true" />,
 };
 
 const TEXT = {
-  es: { title: "Certificaciones", download: "Descargar PDF", certificate: "Certificado" },
-  en: { title: "Certifications", download: "Download PDF", certificate: "Certificate" },
+  es: { title: "Certificaciones", download: "Descargar PDF", verify: "Verificar en Coursera", newTab: "se abre en otra pestaña", certificate: "Certificado" },
+  en: { title: "Certifications", download: "Download PDF", verify: "Verify on Coursera", newTab: "opens in a new tab", certificate: "Certificate" },
 };
+
+// PDF del repositorio o, en los de Coursera, su enlace de verificación
+function CertLink({ cert, t }) {
+  if (cert.verify) {
+    return (
+      <a
+        href={cert.verify}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="cert-cta"
+        aria-label={`${t.verify}: ${cert.title} (${t.newTab})`}
+      >
+        <FaExternalLinkAlt className="cert-cta-icon" aria-hidden="true" /> {t.verify}
+      </a>
+    );
+  }
+  return (
+    <a href={cert.file} download className="cert-cta" aria-label={`${t.download}: ${cert.title}`}>
+      <FaFilePdf className="cert-cta-icon" aria-hidden="true" /> {t.download}
+    </a>
+  );
+}
 
 export default function Certificaciones() {
   const { lang } = useLang();
@@ -120,7 +179,7 @@ export default function Certificaciones() {
   const cursos = certsData.filter((c) => !c.isDestacada);
 
   const renderCard = (cert) => (
-    <div key={cert.file} className={`cert-card ${cert.isDestacada ? 'cert-card-destacada' : ''} stagger-hidden`}>
+    <div key={cert.file ?? cert.verify} className={`cert-card ${cert.isDestacada ? 'cert-card-destacada' : ''} stagger-hidden`}>
       <div className="cert-header">
         {ICONS_MAP[cert.iconType]}
         {/* El título se muestra como lo emitió la entidad, con su idioma real */}
@@ -128,9 +187,7 @@ export default function Certificaciones() {
       </div>
 
       <div className="cert-footer">
-        <a href={cert.file} download className="cert-cta" aria-label={`${t.download}: ${cert.title}`}>
-          <FaFilePdf className="cert-cta-icon" aria-hidden="true" /> {t.download}
-        </a>
+        <CertLink cert={cert} t={t} />
         <span className="cert-cta-sub">
           {cert.issuer ?? t.certificate}, {formatMonth(cert.date, lang)}
         </span>
