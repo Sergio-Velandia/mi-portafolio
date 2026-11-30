@@ -2,11 +2,9 @@ import { useEffect } from "react"
 import Header from "./components/Header"
 import SobreMi from "./components/SobreMi"
 import Habilidades from "./components/Habilidades"
-import Proyectos from "./components/Proyectos"
 import RobloxProyecto from "./components/RobloxProyecto"
 import Animacion3D from "./components/Animacion3D"
 import Stats from "./components/Stats"
-import StackActual from "./components/Stackactual"
 import N8nProyecto from "./components/N8nProyecto"
 import MossProject from "./components/MossProject"
 import MossNexusProject from "./components/MossNexusProject"
@@ -75,13 +73,9 @@ export default function App() {
         <MossProject />
         <MossTasteProject />
         <N8nProyecto />
-
-        {/* 6. EL RESTO DE PROYECTOS: Tu gestor DevAsset, este mismo portafolio, etc. */}
-        <Proyectos />
         
         {/* 8. EXTRAS VISUALES: Para relajar la vista y mostrar constancia. */}
         <Stats />
-        <StackActual />
         
         {/* 9. EL CIERRE: Llamado a la acción. ¡Contrátame! */}
         <Contacto />

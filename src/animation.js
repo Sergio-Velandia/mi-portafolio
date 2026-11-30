@@ -208,7 +208,7 @@ export function initCustomCursor() {
   })
 
   document
-    .querySelectorAll("a, button, .proyecto-card, .habilidad-card")
+    .querySelectorAll("a, button, .habilidad-card")
     .forEach((el) => {
       el.addEventListener("mouseenter", () => ring.classList.add("cursor-hover"))
       el.addEventListener("mouseleave", () => ring.classList.remove("cursor-hover"))
@@ -298,12 +298,9 @@ export function initAllAnimations() {
   initActiveNav()
 
   initStagger(".habilidades-grid", ".habilidad-card", 55)
-  initStagger(".proyectos-grid", ".proyecto-card", 80)
   initStagger(".cert-grid", ".cert-card", 70)
   initStagger(".contacto-cards", ".card", 70)
   initStagger(".stats-grid", ".stat-card", 70)
-  initStagger(".stack-grid", ".stack-card", 60)
-  initStagger(".aprendiendo-list", ".aprendiendo-card", 90)
 
   initParallax(".hero-title", 0.18)
   initMagnetic(".btn-primary", 0.3)

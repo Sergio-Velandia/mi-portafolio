@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { FaReact, FaNodeJs, FaHtml5, FaDatabase, FaJs, FaGithub, FaDocker } from 'react-icons/fa';
-import { SiN8N, SiVite, SiFirebase, SiPostgresql } from 'react-icons/si';
+import { FaReact, FaNodeJs, FaHtml5, FaDatabase, FaJs, FaDocker } from 'react-icons/fa';
+import { SiN8N, SiFirebase, SiPostgresql } from 'react-icons/si';
 
 // Configuración de los íconos por sección
 const ICONS_CONFIG = [
@@ -21,10 +21,6 @@ const ICONS_CONFIG = [
   // RobloxProyecto
   { id: 'r-1', Icon: FaDocker, sectionId: 'roblox', layer: 1, size: 40 },
 
-  // Proyectos
-  { id: 'p-1', Icon: FaGithub, sectionId: 'proyectos', layer: 2, size: 55 },
-  { id: 'p-2', Icon: SiVite, sectionId: 'proyectos', layer: 1, size: 45 },
-  { id: 'p-3', Icon: FaReact, sectionId: 'proyectos', layer: 0, size: 30 },
 
   // Hero / Sobre Mi
   { id: 'he-1', Icon: FaReact, sectionId: 'sobre-mi', layer: 2, size: 65 },
