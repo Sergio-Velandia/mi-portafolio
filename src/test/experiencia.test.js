@@ -20,7 +20,7 @@ describe("experiencia", () => {
   })
 
   it("Meses de experiencia suma las dos: 7 + 7", () => {
-    expect(read("components/Stats.jsx")).toContain("valor: CIFRAS.meses,")
+    expect(read("components/Stats.jsx")).toContain("valor: CIFRAS.meses }")
     expect(read("data/experiencia.js")).toContain('{ id: "roblox", inicio: "2025-01", fin: "2025-07" }')
     expect(read("data/experiencia.js")).toContain('{ id: "animacion-3d", inicio: "2026-01", fin: "2026-07" }')
   })
