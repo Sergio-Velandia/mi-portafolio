@@ -6,6 +6,15 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.6.0] - 2026-11-29
+
+### Añadido
+- «Mi trayectoria en números» con gráficos de unidades (un cuadro por cada cosa contada), calculados desde los datos y armados uno a uno al llegar a la sección: los meses por periodo (Roblox Studio 2025 y Blender 2026), los cuatro sitios en vivo con su enlace, los certificados agrupados por emisor y los flujos de Moss Nexus, verificados frente a sin probar. Con movimiento reducido aparecen ya armados.
+
+### Corregido
+- El relieve de las tarjetas de habilidades al pasar el cursor: el grosor apilaba tres capas del color de marca y con el amarillo de JavaScript se veía desfasado. Ahora es una sola sombra en un tono atenuado.
+- Pasar sobre una habilidad ya no muestra el tooltip del ícono de fondo, que quedaba cortado.
+
 ## [1.5.0] - 2026-11-29
 
 Portafolio más directo: menos secciones y cifras calculadas.
@@ -132,7 +141,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.5.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.2.4...v1.3.0
