@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { FaReact, FaNodeJs, FaHtml5, FaDatabase, FaJs, FaDocker } from 'react-icons/fa';
-import { SiN8N, SiFirebase, SiPostgresql } from 'react-icons/si';
+import { FaReact, FaNodeJs, FaDatabase, FaJs, FaDocker } from 'react-icons/fa';
+import { SiN8N, SiFirebase, SiPostgresql, SiTypescript } from 'react-icons/si';
 
 // Configuración de los íconos por sección
 const ICONS_CONFIG = [
@@ -11,7 +11,7 @@ const ICONS_CONFIG = [
   { id: 'h-4', Icon: FaJs, sectionId: 'habilidades', layer: 2, size: 50 },
   { id: 'h-5', Icon: SiPostgresql, sectionId: 'habilidades', layer: 1, size: 40 },
   { id: 'h-6', Icon: FaDocker, sectionId: 'habilidades', layer: 0, size: 35 },
-  { id: 'h-7', Icon: FaHtml5, sectionId: 'habilidades', layer: 1, size: 45 },
+  { id: 'h-7', Icon: SiTypescript, sectionId: 'habilidades', layer: 1, size: 45 },
   
   // N8nProyecto
   { id: 'n-1', Icon: SiN8N, sectionId: 'n8n', layer: 2, size: 80 },

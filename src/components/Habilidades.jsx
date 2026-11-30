@@ -1,12 +1,12 @@
 import { useEffect } from "react"
 import {
-  FaJs, FaReact, FaHtml5, FaNodeJs, FaGithub, FaDocker
+  FaJs, FaReact, FaNodeJs, FaDocker
 } from "react-icons/fa"
 import {
-  SiVite, SiFirebase, SiPostgresql, SiMongodb,
-  SiN8N, SiPostman, SiGit, SiLua
+  SiTypescript, SiTailwindcss, SiFirebase, SiPostgresql, SiMysql, SiMongodb,
+  SiN8N, SiPostman, SiGooglecloud, SiVitest, SiGit
 } from "react-icons/si"
-import { TbApi, TbRobot } from "react-icons/tb"
+import { TbApi, TbRobot, TbChartBar } from "react-icons/tb"
 import { initSkillsFloat, FLOAT_SIZES } from "../skillsFloat"
 import "../App.css"
 import { useLang } from "../i18n"
@@ -17,72 +17,77 @@ const TITLE = { es: "Habilidades", en: "Skills" }
 const label = (value, lang) => (typeof value === "string" ? value : value[lang])
 
 // ── Mapa: tech key → componente de icono ──────────────────────
-// Todos los imports verificados: SiN8n (n minúscula), SiLua real,
-// TbRobot para Agentes IA (distinto a TbApi para APIs REST).
+// Mismo set que el resto del sitio (react-icons). Power BI no tiene icono
+// propio ahí: usa uno genérico de gráfico en lugar de un logo descargado.
 const TECH_ICONS = {
-  javascript: FaJs,
-  react:      FaReact,
-  vite:       SiVite,
-  htmlcss:    FaHtml5,
-  nodejs:     FaNodeJs,
-  firebase:   SiFirebase,
-  postgresql: SiPostgresql,
-  mongodb:    SiMongodb,
-  n8n:        SiN8N,
-  agentesia:  TbRobot,   // Bot/IA — diferente a apisrest
-  apisrest:   TbApi,
-  postman:    SiPostman,
-  git:        SiGit,
-  github:     FaGithub,
-  docker:     FaDocker,
-  lua:        SiLua,     // Icono real de Lua
+  typescript:  SiTypescript,
+  javascript:  FaJs,
+  react:       FaReact,
+  tailwind:    SiTailwindcss,
+  nodejs:      FaNodeJs,
+  firebase:    SiFirebase,
+  postgresql:  SiPostgresql,
+  mysql:       SiMysql,
+  mongodb:     SiMongodb,
+  n8n:         SiN8N,
+  agentesia:   TbRobot,
+  apisrest:    TbApi,
+  postman:     SiPostman,
+  googlecloud: SiGooglecloud,
+  powerbi:     TbChartBar,
+  docker:      FaDocker,
+  vitest:      SiVitest,
+  git:         SiGit,
 }
 
 // ── Datos de skills ────────────────────────────────────────────
+// Solo lo respaldado por un proyecto o un certificado del sitio.
 const skillCategories = [
   {
     id: "frontend",
     categoria: { es: "Frontend", en: "Frontend" },
     skills: [
-      { nombre: "JavaScript", color: "#f7df1e", tech: "javascript" },
-      { nombre: "React",      color: "#61dafb", tech: "react"      },
-      { nombre: "Vite",       color: "#646cff", tech: "vite"       },
-      { nombre: "HTML & CSS", color: "#e34c26", tech: "htmlcss"    },
+      { nombre: "TypeScript",   color: "#3178c6", tech: "typescript" },
+      { nombre: "JavaScript",   color: "#f7df1e", tech: "javascript" },
+      { nombre: "React",        color: "#61dafb", tech: "react"      },
+      { nombre: "Tailwind CSS", color: "#38bdf8", tech: "tailwind"   },
     ],
-    floatIcons: ["javascript", "react", "vite", "htmlcss"],
+    floatIcons: ["typescript", "javascript", "react", "tailwind"],
   },
   {
     id: "backend",
     categoria: { es: "Backend y bases de datos", en: "Backend & databases" },
     skills: [
-      { nombre: "Node.js",    color: "#3c873a", tech: "nodejs"     },
-      { nombre: "Firebase",   color: "#FFCA28", tech: "firebase"   },
-      { nombre: "PostgreSQL", color: "#336791", tech: "postgresql" },
-      { nombre: "MongoDB",    color: "#47A248", tech: "mongodb"    },
+      { nombre: "Node.js",    color: "#3c873a", tech: "nodejs" },
+      { nombre: { es: "Firebase (Auth y Firestore)", en: "Firebase (Auth & Firestore)" }, color: "#FFCA28", tech: "firebase" },
+      { nombre: "PostgreSQL / Cloud SQL", color: "#336791", tech: "postgresql" },
+      { nombre: "MySQL",      color: "#4479a1", tech: "mysql"   },
+      { nombre: "MongoDB",    color: "#47A248", tech: "mongodb" },
     ],
     floatIcons: ["nodejs", "firebase", "postgresql", "mongodb"],
   },
   {
     id: "ia",
-    categoria: { es: "IA y APIs", en: "AI & APIs" },
+    categoria: { es: "Automatización e IA", en: "Automation & AI" },
     skills: [
-      { nombre: "n8n",        color: "#ff6a00", tech: "n8n"        },
-      { nombre: { es: "Agentes IA", en: "AI Agents" }, color: "#7e22ce", tech: "agentesia" },
-      { nombre: "APIs REST",  color: "#00a2ff", tech: "apisrest"   },
-      { nombre: "Postman",    color: "#FF6C37", tech: "postman"    },
+      { nombre: "n8n", color: "#ff6a00", tech: "n8n" },
+      { nombre: { es: "Agentes IA y MCP", en: "AI agents & MCP" }, color: "#7e22ce", tech: "agentesia" },
+      { nombre: { es: "APIs REST y webhooks", en: "REST APIs & webhooks" }, color: "#00a2ff", tech: "apisrest" },
+      { nombre: "Postman", color: "#FF6C37", tech: "postman" },
     ],
     floatIcons: ["n8n", "agentesia", "apisrest", "postman"],
   },
   {
-    id: "tools",
-    categoria: { es: "Herramientas", en: "Tools" },
+    id: "datos",
+    categoria: { es: "Datos, nube y calidad", en: "Data, cloud & quality" },
     skills: [
-      { nombre: "Git",    color: "#f1502f", tech: "git"    },
-      { nombre: "GitHub", color: "#e6e6e6", tech: "github" },
-      { nombre: "Docker", color: "#2496ED", tech: "docker" },
-      { nombre: "Lua",    color: "#00007C", tech: "lua"    },
+      { nombre: "Google Cloud", color: "#4285f4", tech: "googlecloud" },
+      { nombre: "Power BI",     color: "#f2c811", tech: "powerbi"     },
+      { nombre: "Docker",       color: "#2496ED", tech: "docker"      },
+      { nombre: "Vitest",       color: "#6e9f18", tech: "vitest"      },
+      { nombre: { es: "Git y GitHub", en: "Git & GitHub" }, color: "#f1502f", tech: "git" },
     ],
-    floatIcons: ["git", "github", "docker", "lua"],
+    floatIcons: ["googlecloud", "powerbi", "docker", "git"],
   },
 ]
 
