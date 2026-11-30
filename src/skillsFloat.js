@@ -200,8 +200,8 @@ export function initSkillsHoverLink() {
       if (floatIcon) {
         floatIcon.style.setProperty('--tech-color', brandColor)
         floatIcon.classList.add('is-active')
-        const tip = floatIcon.querySelector('.fi-tooltip')
-        if (tip) tip.classList.add('fi-tooltip--show')
+        // Sin tooltip aquí: la tarjeta ya dice el nombre, y la columna de fondo
+        // (overflow: hidden) lo cortaba cuando el ícono está cerca del borde.
       }
       card.style.setProperty('--tech-color', brandColor)
       card.classList.add('habilidad-card--active')
@@ -210,8 +210,6 @@ export function initSkillsHoverLink() {
     card.addEventListener('mouseleave', () => {
       if (floatIcon) {
         floatIcon.classList.remove('is-active')
-        const tip = floatIcon.querySelector('.fi-tooltip')
-        if (tip) tip.classList.remove('fi-tooltip--show')
       }
       card.classList.remove('habilidad-card--active')
     })
