@@ -10,7 +10,7 @@ Mi carta de presentación como desarrollador: quién soy, qué he construido y c
 
 | Versión | Estado | Última revisión |
 |---|---|---|
-| **1.4.0** | En mantenimiento | 29 de noviembre de 2026 |
+| **1.5.0** | En mantenimiento | 29 de noviembre de 2026 |
 
 Los cambios de cada versión están en el [CHANGELOG](./CHANGELOG.md) y los pendientes, en el [ROADMAP](./ROADMAP.md).
 
@@ -49,7 +49,7 @@ npm run dev        # http://localhost:5173/mi-portafolio/
 
 Solo lo que no se deduce de los nombres:
 
-- `src/data/`: textos y capturas de Moss Nexus, Moss y Moss Taste, en los dos idiomas.
+- `src/data/`: textos y capturas de Moss Nexus, Moss y Moss Taste, los certificados, los periodos de experiencia y `cifras.js`, que calcula las cifras de «Mi trayectoria en números» (ninguna se escribe a mano).
 - `src/config/sites.js`: las URLs de los proyectos, en un solo lugar.
 - `src/entrada.css`: estilos de la pantalla de entrada, que crea un script en línea de `index.html`, sin React.
 - `privacidad/` y `terminos/`: páginas legales en HTML estático.

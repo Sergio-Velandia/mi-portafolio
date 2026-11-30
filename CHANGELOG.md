@@ -6,6 +6,19 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.5.0] - 2026-11-29
+
+Portafolio más directo: menos secciones y cifras calculadas.
+
+### Eliminado
+- Las secciones «Stack de trabajo» (repetía «Habilidades»), «Lo que estoy aprendiendo y experimentando ahora» y «Otros proyectos». Los repositorios no se tocan.
+- La tarjeta «12+ Habilidades» y las barras de progreso de las estadísticas, que no medían nada.
+
+### Cambiado
+- «Mi trayectoria en números» se calcula desde los datos del sitio: 14 meses de experiencia (desde los periodos del CV), 4 proyectos publicados (antes «8+»), 15 certificados (el bloque de Google Cloud cuenta como uno; antes 19) y 13 flujos de n8n en Moss Nexus, 9 verificados.
+- Habilidades en cuatro columnas: Frontend; Backend y bases de datos; Automatización e IA; Datos, nube y calidad. Se quitan HTML y CSS, Vite y Lua; Git y GitHub se unen; se suman TypeScript, Tailwind CSS, MySQL, Google Cloud, Power BI y Vitest.
+- Los certificados pasan a `src/data/certificaciones.js`.
+
 ## [1.4.0] - 2026-11-29
 
 ### Añadido
@@ -119,7 +132,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.4.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.2.4...v1.3.0
 [1.2.4]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.2.3...v1.2.4
