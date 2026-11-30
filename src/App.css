@@ -1030,6 +1030,57 @@ header {
   color: var(--text-muted);
 }
 
+/* Bloque desplegable de Google Cloud: una fila entera de la cuadrícula */
+.cert-bloque { grid-column: 1 / -1; justify-content: flex-start; }
+.cert-bloque-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 14px;
+  row-gap: 6px;
+  align-items: start;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.cert-bloque-summary::-webkit-details-marker { display: none; }
+.cert-bloque-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.cert-bloque-icono { grid-column: 1; grid-row: 1 / span 2; }
+.cert-bloque-summary h3 {
+  grid-column: 2; grid-row: 1;
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600;
+  color: var(--text-primary); line-height: 1.3; margin: 0;
+}
+.cert-bloque-resumen { grid-column: 2; grid-row: 2; font-size: 0.85rem; color: var(--text-secondary); }
+.cert-bloque-emisor { grid-column: 2; grid-row: 3; margin-top: 10px; }
+.cert-bloque-flecha {
+  grid-column: 3; grid-row: 1;
+  margin-top: 4px;
+  color: var(--accent);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.cert-bloque[open] .cert-bloque-flecha { transform: rotate(180deg); }
+.cert-bloque[open] .cert-bloque-summary { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+
+.cert-bloque-lista { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 4px; }
+.cert-bloque-lista li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cert-bloque-lista li:last-child { border-bottom: none; }
+.cert-bloque-tipo { font-size: 0.72rem; color: var(--accent); }
+.cert-bloque-nombre { font-size: 0.92rem; color: var(--text-primary); line-height: 1.4; }
+.cert-bloque-fecha { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .cert-bloque-lista li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .cert-bloque-tipo { grid-column: 1 / -1; }
+  .cert-bloque-nombre { grid-column: 1 / -1; }
+}
+
 /* ============================================================
    13. CONTACTO
    ============================================================ */

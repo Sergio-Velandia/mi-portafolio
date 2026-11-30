@@ -1,6 +1,6 @@
 import "../App.css";
-import { FaFilePdf, FaGraduationCap, FaAward, FaLaptopCode, FaMicrosoft, FaExternalLinkAlt } from "react-icons/fa";
-import { SiGoogle, SiPostman, SiDocker, SiN8N } from "react-icons/si";
+import { FaFilePdf, FaGraduationCap, FaAward, FaLaptopCode, FaMicrosoft, FaExternalLinkAlt, FaChevronDown } from "react-icons/fa";
+import { SiGoogle, SiGooglecloud, SiPostman, SiDocker, SiN8N } from "react-icons/si";
 import { useLang, formatMonth } from "../i18n";
 
 const certsData = [
@@ -134,6 +134,16 @@ const certsData = [
   },
 ];
 
+// Bloque desplegable: cursos sueltos de Google Cloud. NO es la certificación
+// «Professional Cloud Database Engineer»: ni el programa completo ni el examen.
+const GOOGLE_CLOUD = [
+  { title: "Google Cloud Fundamentals: Core Infrastructure", type: "course", date: "2026-08", verify: "https://coursera.org/verify/57AF3WB1AKPD" },
+  { title: "Connect an App to a Cloud SQL for PostgreSQL Instance", type: "project", date: "2026-08", verify: "https://coursera.org/verify/ZEA1NX6IOUW2" },
+  { title: "Securing a Cloud SQL for PostgreSQL Instance", type: "project", date: "2026-08", verify: "https://coursera.org/verify/FOX7MN6XWHR0" },
+  { title: "Configure Replication and Enable Point-in-Time Recovery for Cloud SQL for PostgreSQL", type: "project", date: "2026-08", verify: "https://coursera.org/verify/6TUR8CQLLPTQ" },
+  { title: "Deploy a Modern Web App connected to a Cloud Spanner Instance", type: "project", date: "2026-08", verify: "https://coursera.org/verify/IXJIW8X8EYDZ" },
+];
+
 const ICONS_MAP = {
   ibm: <FaLaptopCode className="icono-emisor" aria-hidden="true" />,
   google: <SiGoogle className="icono-emisor" aria-hidden="true" />,
@@ -146,9 +156,57 @@ const ICONS_MAP = {
 };
 
 const TEXT = {
-  es: { title: "Certificaciones", download: "Descargar PDF", verify: "Verificar en Coursera", newTab: "se abre en otra pestaña", certificate: "Certificado" },
-  en: { title: "Certifications", download: "Download PDF", verify: "Verify on Coursera", newTab: "opens in a new tab", certificate: "Certificate" },
+  es: {
+    title: "Certificaciones", download: "Descargar PDF", verify: "Verificar en Coursera", verifyShort: "Verificar",
+    newTab: "se abre en otra pestaña", certificate: "Certificado",
+    gcTitle: "Google Cloud: bases de datos en la nube",
+    gcSummary: `Cloud SQL para PostgreSQL y Cloud Spanner · ${GOOGLE_CLOUD.length} certificados`,
+    types: { course: "Curso", project: "Proyecto" },
+  },
+  en: {
+    title: "Certifications", download: "Download PDF", verify: "Verify on Coursera", verifyShort: "Verify",
+    newTab: "opens in a new tab", certificate: "Certificate",
+    gcTitle: "Google Cloud: cloud databases",
+    gcSummary: `Cloud SQL for PostgreSQL and Cloud Spanner · ${GOOGLE_CLOUD.length} certificates`,
+    types: { course: "Course", project: "Project" },
+  },
 };
+
+// Una tarjeta que se abre para mostrar los cursos de Google Cloud.
+// <details> da teclado, estado abierto/cerrado accesible y funciona sin JavaScript.
+function GoogleCloudBlock({ t, lang }) {
+  return (
+    <details className="cert-card cert-bloque stagger-hidden">
+      {/* <summary> solo admite texto y encabezados: todo va como hijo directo */}
+      <summary className="cert-bloque-summary">
+        <SiGooglecloud className="icono-emisor cert-bloque-icono" aria-hidden="true" />
+        <h3>{t.gcTitle}</h3>
+        <span className="cert-bloque-resumen">{t.gcSummary}</span>
+        <FaChevronDown className="cert-bloque-flecha" aria-hidden="true" />
+        <span className="cert-cta-sub cert-bloque-emisor">Google Cloud · Coursera, {formatMonth("2026-08", lang)}</span>
+      </summary>
+
+      <ul className="cert-bloque-lista">
+        {GOOGLE_CLOUD.map((c) => (
+          <li key={c.verify}>
+            <span className="cert-bloque-tipo">{t.types[c.type]}</span>
+            <span className="cert-bloque-nombre" lang="en">{c.title}</span>
+            <span className="cert-bloque-fecha">{formatMonth(c.date, lang)}</span>
+            <a
+              href={c.verify}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cert-cta"
+              aria-label={`${t.verifyShort}: ${c.title} (${t.newTab})`}
+            >
+              <FaExternalLinkAlt className="cert-cta-icon" aria-hidden="true" /> {t.verifyShort}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 // PDF del repositorio o, en los de Coursera, su enlace de verificación
 function CertLink({ cert, t }) {
@@ -176,7 +234,8 @@ export default function Certificaciones() {
   const { lang } = useLang();
   const t = TEXT[lang];
   const destacadas = certsData.filter((c) => c.isDestacada);
-  const cursos = certsData.filter((c) => !c.isDestacada);
+  const cursos = certsData.filter((c) => !c.isDestacada && c.issuer !== "SENA");
+  const sena = certsData.filter((c) => c.issuer === "SENA");
 
   const renderCard = (cert) => (
     <div key={cert.file ?? cert.verify} className={`cert-card ${cert.isDestacada ? 'cert-card-destacada' : ''} stagger-hidden`}>
@@ -208,9 +267,12 @@ export default function Certificaciones() {
           {destacadas.map(renderCard)}
         </div>
 
-        {/* 2. Cursos y otras certificaciones (grid compacto) */}
+        {/* 2. Cursos y otras certificaciones (grid compacto); el bloque de
+               Google Cloud ocupa una fila entera y el SENA queda al final */}
         <div className="cert-grid cert-grid-cursos">
           {cursos.map(renderCard)}
+          <GoogleCloudBlock t={t} lang={lang} />
+          {sena.map(renderCard)}
         </div>
 
       </div>
