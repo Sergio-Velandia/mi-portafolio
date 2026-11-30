@@ -24,10 +24,10 @@ const stats = [
   {
     id: "stat-certs",
     label: { es: "Certificaciones", en: "Certifications" },
-    valor: 10,
+    valor: 19,
     sufijo: "",
     porcentaje: 100,
-    desc: { es: "n8n, JavaScript, bases de datos, IA, React y Node.js.", en: "n8n, JavaScript, databases, AI, React and Node.js." },
+    desc: { es: "n8n, JavaScript, React, bases de datos en la nube, Docker, Power BI e IA.", en: "n8n, JavaScript, React, cloud databases, Docker, Power BI and AI." },
   },
   {
     id: "stat-flujs",
