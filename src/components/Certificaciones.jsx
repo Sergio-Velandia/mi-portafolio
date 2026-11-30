@@ -59,6 +59,16 @@ const certsData = [
     isDestacada: false,
   },
   {
+    title: "Stay Ahead of the AI Curve",
+    issuer: null,
+    date: "2026-08",
+    file: "Stay Ahead of the AI Curve.pdf",
+    shortName: "AI Curve",
+    iconType: "award",
+    isDestacada: false,
+  },
+  // SENA, al final de la sección
+  {
     title: "Construcción de Bases de Datos con MySQL",
     lang: "es", // título oficial en español: se marca para los lectores de pantalla
     issuer: "SENA",
@@ -88,15 +98,6 @@ const certsData = [
     iconType: "sena",
     isDestacada: false,
   },
-  {
-    title: "Stay Ahead of the AI Curve",
-    issuer: null,
-    date: "2026-08",
-    file: "Stay Ahead of the AI Curve.pdf",
-    shortName: "AI Curve",
-    iconType: "award",
-    isDestacada: false,
-  }
 ];
 
 const ICONS_MAP = {
