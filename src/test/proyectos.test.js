@@ -68,6 +68,7 @@ describe("certificaciones", () => {
   it("marcan el idioma real de cada título para los lectores de pantalla", () => {
     const source = readFileSync(new URL("../components/Certificaciones.jsx", import.meta.url), "utf8")
     expect(source).toContain('<h3 lang={cert.lang ?? "en"}>')
-    expect(source.match(/lang: "es"/g)).toHaveLength(3)
+    const data = readFileSync(new URL("../data/certificaciones.js", import.meta.url), "utf8")
+    expect(data.match(/lang: "es"/g)).toHaveLength(3)
   })
 })

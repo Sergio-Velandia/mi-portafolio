@@ -1,7 +1,10 @@
 import { existsSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
-const source = readFileSync(new URL("../components/Certificaciones.jsx", import.meta.url), "utf8")
+// Los datos viven en src/data/certificaciones.js y el marcado en el componente
+const source =
+  readFileSync(new URL("../data/certificaciones.js", import.meta.url), "utf8") + "\n" +
+  readFileSync(new URL("../components/Certificaciones.jsx", import.meta.url), "utf8")
 const at = (text) => {
   const i = source.indexOf(text)
   expect(i, `no aparece: ${text}`).toBeGreaterThan(0)

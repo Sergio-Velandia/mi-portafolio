@@ -15,6 +15,8 @@ export const NEXUS = {
   stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS 4", "React Router", "Motion", "Vitest", "n8n"],
   liveUrl: SITES.mossNexus,
   repoUrl: "https://github.com/Sergio-Velandia/Moss-Nexus",
+  // Cifras como números, para las estadísticas (src/data/cifras.js)
+  cifras: { plantillas: 13, probadas: 9 },
   text: {
     es: {
       label: "Proyecto personal",

@@ -1267,8 +1267,6 @@ header {
 .stat-top { display: flex; flex-direction: column; gap: 8px; }
 .stat-number { font-variant-numeric: tabular-nums; font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 800; color: var(--text-primary); line-height: 1; letter-spacing: -0.02em; }
 .stat-label { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--text-secondary); }
-.stat-bar-track { width: 100%; height: 2px; background: var(--border); border-radius: 999px; overflow: hidden; }
-.stat-bar-fill { height: 100%; background: linear-gradient(to right, var(--accent-dim), var(--accent)); border-radius: 999px; width: 100%; transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-out); }
 .stat-desc { font-size: 0.82rem; font-weight: 300; color: var(--text-muted); line-height: 1.65; }
 
 /* Se llena cuando la tarjeta entra en pantalla (initStagger en animation.js) */
