@@ -553,6 +553,7 @@ header {
 }
 
 .skill-name { flex: 1; }
+.skill-detalle { display: block; margin-top: 3px; font-family: var(--font-body); font-size: 0.74rem; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
 
 /* .skill-dot sigue existiendo como fallback por si falla el icono */
 .skill-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; opacity: 0.9; }

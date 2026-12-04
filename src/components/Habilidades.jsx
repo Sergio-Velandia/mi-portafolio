@@ -4,9 +4,9 @@ import {
 } from "react-icons/fa"
 import {
   SiTypescript, SiTailwindcss, SiFirebase, SiPostgresql, SiMysql, SiMongodb,
-  SiN8N, SiPostman, SiGooglecloud, SiVitest, SiGit
+  SiN8N, SiPostman, SiGooglecloud, SiVitest, SiGit, SiJira
 } from "react-icons/si"
-import { TbApi, TbRobot, TbChartBar } from "react-icons/tb"
+import { TbApi, TbRobot, TbChartBar, TbDatabase } from "react-icons/tb"
 import { initSkillsFloat, FLOAT_SIZES } from "../skillsFloat"
 import "../App.css"
 import { useLang } from "../i18n"
@@ -18,7 +18,8 @@ const label = (value, lang) => (typeof value === "string" ? value : value[lang])
 
 // ── Mapa: tech key → componente de icono ──────────────────────
 // Mismo set que el resto del sitio (react-icons). Power BI no tiene icono
-// propio ahí: usa uno genérico de gráfico en lugar de un logo descargado.
+// propio ahí: usa uno genérico de gráfico en lugar de un logo descargado;
+// SQL Server, uno genérico de base de datos.
 const TECH_ICONS = {
   typescript:  SiTypescript,
   javascript:  FaJs,
@@ -28,6 +29,7 @@ const TECH_ICONS = {
   firebase:    SiFirebase,
   postgresql:  SiPostgresql,
   mysql:       SiMysql,
+  sqlserver:   TbDatabase,
   mongodb:     SiMongodb,
   n8n:         SiN8N,
   agentesia:   TbRobot,
@@ -35,6 +37,7 @@ const TECH_ICONS = {
   postman:     SiPostman,
   googlecloud: SiGooglecloud,
   powerbi:     TbChartBar,
+  jira:        SiJira,
   docker:      FaDocker,
   vitest:      SiVitest,
   git:         SiGit,
@@ -62,6 +65,7 @@ const skillCategories = [
       { nombre: { es: "Firebase (Auth y Firestore)", en: "Firebase (Auth & Firestore)" }, color: "#FFCA28", tech: "firebase" },
       { nombre: "PostgreSQL / Cloud SQL", color: "#336791", tech: "postgresql" },
       { nombre: "MySQL",      color: "#4479a1", tech: "mysql"   },
+      { nombre: "SQL Server", color: "#cc2927", tech: "sqlserver" },
       { nombre: "MongoDB",    color: "#47A248", tech: "mongodb" },
     ],
     floatIcons: ["nodejs", "firebase", "postgresql", "mongodb"],
@@ -82,9 +86,13 @@ const skillCategories = [
     categoria: { es: "Datos, nube y calidad", en: "Data, cloud & quality" },
     skills: [
       { nombre: "Google Cloud", color: "#4285f4", tech: "googlecloud" },
-      { nombre: "Power BI",     color: "#f2c811", tech: "powerbi"     },
+      {
+        nombre: "Power BI", color: "#f2c811", tech: "powerbi",
+        detalle: { es: "modelado en estrella, DAX y Power Query", en: "star schema modeling, DAX and Power Query" },
+      },
       { nombre: "Docker",       color: "#2496ED", tech: "docker"      },
       { nombre: "Vitest",       color: "#6e9f18", tech: "vitest"      },
+      { nombre: { es: "Jira y metodologías ágiles", en: "Jira & agile methods" }, color: "#2684ff", tech: "jira" },
       { nombre: { es: "Git y GitHub", en: "Git & GitHub" }, color: "#f1502f", tech: "git" },
     ],
     floatIcons: ["googlecloud", "powerbi", "docker", "git"],
@@ -227,7 +235,10 @@ export default function Habilidades() {
                         )
                       })()}
                     </span>
-                    <span className="skill-name">{label(skill.nombre, lang)}</span>
+                    <span className="skill-name">
+                      {label(skill.nombre, lang)}
+                      {skill.detalle && <small className="skill-detalle">{label(skill.detalle, lang)}</small>}
+                    </span>
                   </div>
                 ))}
               </div>

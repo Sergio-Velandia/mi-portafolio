@@ -8,10 +8,16 @@ describe("habilidades", () => {
   it("cuatro columnas con las habilidades respaldadas por proyectos o certificados", () => {
     expect(techs).toEqual([
       "typescript", "javascript", "react", "tailwind",
-      "nodejs", "firebase", "postgresql", "mysql", "mongodb",
+      "nodejs", "firebase", "postgresql", "mysql", "sqlserver", "mongodb",
       "n8n", "agentesia", "apisrest", "postman",
-      "googlecloud", "powerbi", "docker", "vitest", "git",
+      "googlecloud", "powerbi", "docker", "vitest", "jira", "git",
     ])
+  })
+
+  it("SQL Server y Jira salen de los certificados de diciembre; Power BI dice qué cubre", () => {
+    expect(source).toContain('detalle: { es: "modelado en estrella, DAX y Power Query", en: "star schema modeling, DAX and Power Query" }')
+    expect(source).toContain('{ es: "Jira y metodologías ágiles", en: "Jira & agile methods" }')
+    expect(source).not.toMatch(/PL-300|Microsoft Certified/)
   })
 
   it("ya no lista HTML y CSS, Vite, Lua ni GitHub por separado", () => {

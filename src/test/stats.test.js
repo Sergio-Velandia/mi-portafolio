@@ -31,6 +31,13 @@ describe("Mi trayectoria en números", () => {
     expect(CERTS.filter((c) => c.issuer === "SENA")).toHaveLength(3)
   })
 
+  it("diciembre de 2026: 13 certificados, agrupados por emisor", () => {
+    expect(CIFRAS.certificados).toBe(13)
+    expect(Object.fromEntries(CIFRAS.certsPorEmisor.map((g) => [g.grupo, g.n]))).toEqual({
+      IBM: 2, Google: 2, Microsoft: 2, Postman: 1, SENA: 3, otros: 3,
+    })
+  })
+
   it("flujos de Moss Nexus: 13, con 9 verificados", () => {
     expect([CIFRAS.flujos, CIFRAS.flujosProbados]).toEqual([13, 9])
   })
