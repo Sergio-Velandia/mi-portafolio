@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { SITES } from "../config/sites"
-import { CERTS, GOOGLE_CLOUD } from "../data/certificaciones"
+import { CERTS, completos } from "../data/certificaciones"
 import { CIFRAS } from "../data/cifras"
 import { EXPERIENCIA, mesesDe } from "../data/experiencia"
 
@@ -23,9 +23,11 @@ describe("Mi trayectoria en números", () => {
     expect(CIFRAS.proyectos).toBe(Object.keys(SITES).length)
   })
 
-  it("certificados: cada tarjeta cuenta 1 y el bloque de Google Cloud cuenta 1, no 5", () => {
-    expect(GOOGLE_CLOUD).toHaveLength(5)
-    expect(CIFRAS.certificados).toBe(CERTS.length + 1)
+  it("certificados: cada programa o bloque cuenta 1, sin sus cursos; en curso y ocultos no cuentan", () => {
+    const gc = CERTS.find((c) => c.iconType === "googlecloud")
+    expect(gc.courses).toHaveLength(5)
+    expect(CIFRAS.certificados).toBe(completos.length)
+    expect(completos.every((c) => c.visible && c.status === "completo")).toBe(true)
     expect(CERTS.filter((c) => c.issuer === "SENA")).toHaveLength(3)
   })
 

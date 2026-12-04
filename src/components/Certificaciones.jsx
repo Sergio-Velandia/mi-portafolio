@@ -1,118 +1,221 @@
 import "../App.css";
 import { FaFilePdf, FaGraduationCap, FaAward, FaLaptopCode, FaMicrosoft, FaExternalLinkAlt, FaChevronDown } from "react-icons/fa";
-import { SiGoogle, SiGooglecloud, SiPostman, SiDocker, SiN8N } from "react-icons/si";
+import { SiGoogle, SiGooglecloud, SiPostman, SiDocker, SiN8N, SiJira } from "react-icons/si";
 import { useLang, formatMonth } from "../i18n";
-import { CERTS, GOOGLE_CLOUD } from "../data/certificaciones";
+import { visibles } from "../data/certificaciones";
 
-const ICONS_MAP = {
-  ibm: <FaLaptopCode className="icono-emisor" aria-hidden="true" />,
-  google: <SiGoogle className="icono-emisor" aria-hidden="true" />,
-  sena: <FaGraduationCap className="icono-emisor" aria-hidden="true" />,
-  postman: <SiPostman className="icono-emisor" aria-hidden="true" />,
-  award: <FaAward className="icono-emisor" aria-hidden="true" />,
-  microsoft: <FaMicrosoft className="icono-emisor" aria-hidden="true" />,
-  docker: <SiDocker className="icono-emisor" aria-hidden="true" />,
-  n8n: <SiN8N className="icono-emisor" aria-hidden="true" />,
+const ICONS = {
+  ibm: FaLaptopCode,
+  google: SiGoogle,
+  googlecloud: SiGooglecloud,
+  sena: FaGraduationCap,
+  postman: SiPostman,
+  award: FaAward,
+  microsoft: FaMicrosoft,
+  docker: SiDocker,
+  n8n: SiN8N,
+  jira: SiJira,
 };
 
 const TEXT = {
   es: {
     title: "Certificaciones", download: "Descargar PDF", verify: "Verificar en Coursera", verifyShort: "Verificar",
-    newTab: "se abre en otra pestaña", certificate: "Certificado",
-    gcTitle: "Google Cloud: bases de datos en la nube",
-    gcSummary: `Cloud SQL para PostgreSQL y Cloud Spanner · ${GOOGLE_CLOUD.length} certificados`,
-    types: { course: "Curso", project: "Proyecto" },
+    newTab: "se abre en otra pestaña", certificate: "Certificado", isNew: "Nuevo", inProgress: "En curso",
+    pending: "Pendiente", viewProgram: "Ver el programa", includes: "Incluye la especialización",
+    progress: (done, total) => `${done} de ${total} cursos`,
+    viewCourses: (n) => `Ver los ${n} cursos`,
+    types: { curso: "Curso", proyecto: "Proyecto" },
   },
   en: {
     title: "Certifications", download: "Download PDF", verify: "Verify on Coursera", verifyShort: "Verify",
-    newTab: "opens in a new tab", certificate: "Certificate",
-    gcTitle: "Google Cloud: cloud databases",
-    gcSummary: `Cloud SQL for PostgreSQL and Cloud Spanner · ${GOOGLE_CLOUD.length} certificates`,
-    types: { course: "Course", project: "Project" },
+    newTab: "opens in a new tab", certificate: "Certificate", isNew: "New", inProgress: "In progress",
+    pending: "Pending", viewProgram: "See the program", includes: "Includes the specialization",
+    progress: (done, total) => `${done} of ${total} courses`,
+    viewCourses: (n) => `See the ${n} courses`,
+    types: { curso: "Course", project: "Project", proyecto: "Project" },
   },
 };
 
-// Una tarjeta que se abre para mostrar los cursos de Google Cloud.
+// Texto fijo o { es, en }
+const tr = (value, lang) => (typeof value === "string" ? value : value[lang]);
+const keyOf = (c) => c.verify ?? c.file ?? tr(c.title, "en");
+const Icon = ({ type, className = "" }) => {
+  const I = ICONS[type] ?? FaAward;
+  return <I className={`icono-emisor ${className}`} aria-hidden="true" />;
+};
+const NewBadge = ({ show, t }) => (show ? <span className="cert-nuevo">{t.isNew}</span> : null);
+
+// Enlace de verificación (Coursera, en otra pestaña) o descarga del PDF
+function CertLink({ item, title, t, short = false }) {
+  if (item.verify) {
+    const label = short ? t.verifyShort : t.verify;
+    return (
+      <a
+        href={item.verify}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="cert-cta"
+        aria-label={`${label}: ${title} (${t.newTab})`}
+      >
+        <FaExternalLinkAlt className="cert-cta-icon" aria-hidden="true" /> {label}
+      </a>
+    );
+  }
+  if (item.file) {
+    return (
+      <a href={item.file} download className="cert-cta" aria-label={`${t.download}: ${title}`}>
+        <FaFilePdf className="cert-cta-icon" aria-hidden="true" /> {t.download}
+      </a>
+    );
+  }
+  return null;
+}
+
+// Lista de cursos de un bloque. Los pendientes se ven atenuados y sin enlace.
+function CourseList({ courses, t, lang }) {
+  return (
+    <ul className="cert-bloque-lista">
+      {courses.map((c) => {
+        const pendiente = c.done === false;
+        return (
+          <li key={c.title} className={pendiente ? "is-pendiente" : undefined}>
+            <span className="cert-bloque-tipo">{t.types[c.type]}</span>
+            <span className="cert-bloque-nombre">
+              <span lang="en">{c.title}</span> <NewBadge show={c.isNew} t={t} />
+            </span>
+            <span className="cert-bloque-fecha">{pendiente ? t.pending : c.date ? formatMonth(c.date, lang) : ""}</span>
+            {pendiente ? <span /> : <CertLink item={c} title={c.title} t={t} short />}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const Sub = ({ cert, t, lang }) => (
+  <span className="cert-cta-sub">
+    {cert.issuer ?? t.certificate}, {formatMonth(cert.date, lang)}
+  </span>
+);
+
+// Tarjeta: un certificado. Si es destacado y trae cursos, se despliegan dentro.
+function Card({ cert, t, lang }) {
+  const title = tr(cert.title, lang);
+  return (
+    <div className={`cert-card ${cert.isDestacada ? "cert-card-destacada" : ""} stagger-hidden`}>
+      <div className="cert-header">
+        <Icon type={cert.iconType} />
+        {/* El título se muestra como lo emitió la entidad, con su idioma real */}
+        <h3 lang={cert.lang ?? "en"}>{title}</h3>
+        <NewBadge show={cert.isNew} t={t} />
+      </div>
+
+      {cert.includes && (
+        <p className="cert-incluye">
+          {t.includes} <span lang="en">{cert.includes.title}</span>{" "}
+          <CertLink item={cert.includes} title={cert.includes.title} t={t} short />
+        </p>
+      )}
+
+      {cert.courses && (
+        <details className="cert-cursos">
+          <summary>
+            {t.viewCourses(cert.courses.length)}
+            <FaChevronDown className="cert-bloque-flecha" aria-hidden="true" />
+          </summary>
+          <CourseList courses={cert.courses} t={t} lang={lang} />
+        </details>
+      )}
+
+      <div className="cert-footer">
+        <CertLink item={cert} title={title} t={t} />
+        <Sub cert={cert} t={t} lang={lang} />
+      </div>
+    </div>
+  );
+}
+
+// Bloque desplegable: un programa o grupo de cursos, cerrado por defecto.
 // <details> da teclado, estado abierto/cerrado accesible y funciona sin JavaScript.
-function GoogleCloudBlock({ t, lang }) {
+function Block({ cert, t, lang }) {
+  const title = tr(cert.title, lang);
   return (
     <details className="cert-card cert-bloque stagger-hidden">
       {/* <summary> solo admite texto y encabezados: todo va como hijo directo */}
       <summary className="cert-bloque-summary">
-        <SiGooglecloud className="icono-emisor cert-bloque-icono" aria-hidden="true" />
-        <h3>{t.gcTitle}</h3>
-        <span className="cert-bloque-resumen">{t.gcSummary}</span>
+        <Icon type={cert.iconType} className="cert-bloque-icono" />
+        <h3 lang={typeof cert.title === "string" ? cert.lang ?? "en" : undefined}>
+          {title} <NewBadge show={cert.isNew} t={t} />
+        </h3>
+        <span className="cert-bloque-resumen">{tr(cert.summary, lang)}</span>
         <FaChevronDown className="cert-bloque-flecha" aria-hidden="true" />
-        <span className="cert-cta-sub cert-bloque-emisor">Google Cloud · Coursera, {formatMonth("2026-08", lang)}</span>
+        <Sub cert={cert} t={t} lang={lang} />
       </summary>
 
-      <ul className="cert-bloque-lista">
-        {GOOGLE_CLOUD.map((c) => (
-          <li key={c.verify}>
-            <span className="cert-bloque-tipo">{t.types[c.type]}</span>
-            <span className="cert-bloque-nombre" lang="en">{c.title}</span>
-            <span className="cert-bloque-fecha">{formatMonth(c.date, lang)}</span>
-            <a
-              href={c.verify}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cert-cta"
-              aria-label={`${t.verifyShort}: ${c.title} (${t.newTab})`}
-            >
-              <FaExternalLinkAlt className="cert-cta-icon" aria-hidden="true" /> {t.verifyShort}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {(cert.verify || cert.file) && (
+        <p className="cert-bloque-enlace">
+          <CertLink item={cert} title={title} t={t} />
+        </p>
+      )}
+      <CourseList courses={cert.courses} t={t} lang={lang} />
     </details>
   );
 }
 
-// PDF del repositorio o, en los de Coursera, su enlace de verificación
-function CertLink({ cert, t }) {
-  if (cert.verify) {
-    return (
-      <a
-        href={cert.verify}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="cert-cta"
-        aria-label={`${t.verify}: ${cert.title} (${t.newTab})`}
-      >
-        <FaExternalLinkAlt className="cert-cta-icon" aria-hidden="true" /> {t.verify}
-      </a>
-    );
-  }
+// Programa en curso: progreso calculado desde sus cursos, nada escrito a mano.
+// Al terminarlo, basta con poner status: "completo" (y isDestacada: true para
+// subirlo a la fila de destacados) en src/data/certificaciones.js.
+function ProgressCard({ cert, t, lang }) {
+  const title = tr(cert.title, lang);
+  const total = cert.courses.length;
+  const done = cert.courses.filter((c) => c.done !== false).length;
   return (
-    <a href={cert.file} download className="cert-cta" aria-label={`${t.download}: ${cert.title}`}>
-      <FaFilePdf className="cert-cta-icon" aria-hidden="true" /> {t.download}
-    </a>
+    <div className="cert-card cert-encurso stagger-hidden">
+      <div className="cert-header">
+        <Icon type={cert.iconType} />
+        <h3 lang="en">{title}</h3>
+        <span className="cert-estado">{t.inProgress}</span>
+      </div>
+
+      <div className="cert-progreso">
+        <span className="cert-progreso-texto">{t.progress(done, total)}</span>
+        <span className="cert-progreso-barra" aria-hidden="true">
+          <span style={{ transform: `scaleX(${total ? done / total : 0})` }} />
+        </span>
+      </div>
+
+      <details className="cert-cursos">
+        <summary>
+          {t.viewCourses(total)}
+          <FaChevronDown className="cert-bloque-flecha" aria-hidden="true" />
+        </summary>
+        <CourseList courses={cert.courses} t={t} lang={lang} />
+      </details>
+
+      <div className="cert-footer">
+        <a
+          href={cert.program}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cert-cta"
+          aria-label={`${t.viewProgram}: ${title} (${t.newTab})`}
+        >
+          <FaExternalLinkAlt className="cert-cta-icon" aria-hidden="true" /> {t.viewProgram}
+        </a>
+        <span className="cert-cta-sub">{cert.issuer}</span>
+      </div>
+    </div>
   );
 }
 
 export default function Certificaciones() {
   const { lang } = useLang();
   const t = TEXT[lang];
-  const destacadas = CERTS.filter((c) => c.isDestacada);
-  const cursos = CERTS.filter((c) => !c.isDestacada && c.issuer !== "SENA");
-  const sena = CERTS.filter((c) => c.issuer === "SENA");
-
-  const renderCard = (cert) => (
-    <div key={cert.file ?? cert.verify} className={`cert-card ${cert.isDestacada ? 'cert-card-destacada' : ''} stagger-hidden`}>
-      <div className="cert-header">
-        {ICONS_MAP[cert.iconType]}
-        {/* El título se muestra como lo emitió la entidad, con su idioma real */}
-        <h3 lang={cert.lang ?? "en"}>{cert.title}</h3>
-      </div>
-
-      <div className="cert-footer">
-        <CertLink cert={cert} t={t} />
-        <span className="cert-cta-sub">
-          {cert.issuer ?? t.certificate}, {formatMonth(cert.date, lang)}
-        </span>
-      </div>
-    </div>
-  );
+  const destacadas = visibles.filter((c) => c.isDestacada && c.status === "completo");
+  const enCurso = visibles.filter((c) => c.status === "en-curso");
+  const resto = visibles.filter((c) => !c.isDestacada && c.status === "completo" && c.type !== "sena");
+  const sena = visibles.filter((c) => c.type === "sena");
+  const props = { t, lang };
 
   return (
     <section className="certificaciones" id="certificaciones">
@@ -122,17 +225,19 @@ export default function Certificaciones() {
           <h2 className="section-title">{t.title}</h2>
         </div>
 
-        {/* 1. Certificaciones Destacadas (fila superior, tarjetas más grandes) */}
+        {/* 1. Destacados (fila superior, tarjetas más grandes) */}
         <div className="cert-grid cert-grid-destacadas">
-          {destacadas.map(renderCard)}
+          {destacadas.map((c) => <Card key={keyOf(c)} cert={c} {...props} />)}
         </div>
 
-        {/* 2. Cursos y otras certificaciones (grid compacto); el bloque de
-               Google Cloud ocupa una fila entera y el SENA queda al final */}
+        {/* 2. En curso, 3. programas agrupados, 4. cursos sueltos y 5. SENA,
+               en el orden de los datos; los bloques ocupan una fila entera */}
         <div className="cert-grid cert-grid-cursos">
-          {cursos.map(renderCard)}
-          <GoogleCloudBlock t={t} lang={lang} />
-          {sena.map(renderCard)}
+          {enCurso.map((c) => <ProgressCard key={keyOf(c)} cert={c} {...props} />)}
+          {resto.map((c) =>
+            c.courses ? <Block key={keyOf(c)} cert={c} {...props} /> : <Card key={keyOf(c)} cert={c} {...props} />
+          )}
+          {sena.map((c) => <Card key={keyOf(c)} cert={c} {...props} />)}
         </div>
 
       </div>

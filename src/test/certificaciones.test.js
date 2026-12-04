@@ -1,67 +1,76 @@
 import { existsSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
+import { CERTS, visibles } from "../data/certificaciones"
 
 // Los datos viven en src/data/certificaciones.js y el marcado en el componente
-const source =
-  readFileSync(new URL("../data/certificaciones.js", import.meta.url), "utf8") + "\n" +
-  readFileSync(new URL("../components/Certificaciones.jsx", import.meta.url), "utf8")
-const at = (text) => {
-  const i = source.indexOf(text)
-  expect(i, `no aparece: ${text}`).toBeGreaterThan(0)
-  return i
-}
+const data = readFileSync(new URL("../data/certificaciones.js", import.meta.url), "utf8")
+const jsx = readFileSync(new URL("../components/Certificaciones.jsx", import.meta.url), "utf8")
+const source = data + "\n" + jsx
+const en = (c) => (typeof c.title === "string" ? c.title : c.title.en)
+const TIPOS = ["programa", "especializacion", "curso", "proyecto", "sena"]
+
+describe("modelo de datos", () => {
+  it("cada certificado tiene los campos del modelo", () => {
+    for (const c of CERTS) {
+      expect(TIPOS, en(c)).toContain(c.type)
+      expect(["completo", "en-curso"], en(c)).toContain(c.status)
+      expect(typeof c.isNew).toBe("boolean")
+      expect(typeof c.isDestacada).toBe("boolean")
+      expect(typeof c.visible).toBe("boolean")
+      expect(c.date).toMatch(/^\d{4}-\d{2}$/)
+    }
+  })
+
+  it("un completo se prueba con verificación, PDF o sus cursos", () => {
+    for (const c of CERTS.filter((x) => x.status === "completo")) {
+      expect(Boolean(c.verify || c.file || c.courses), en(c)).toBe(true)
+    }
+  })
+
+  it("no hay certificados repetidos (ni sueltos dentro de un bloque)", () => {
+    const titulos = CERTS.flatMap((c) => [en(c), ...(c.courses ?? []).map((k) => k.title)])
+    expect(new Set(titulos).size).toBe(titulos.length)
+    const enlaces = CERTS.flatMap((c) => [c.verify, c.file, ...(c.courses ?? []).flatMap((k) => [k.verify, k.file])]).filter(Boolean)
+    expect(new Set(enlaces).size).toBe(enlaces.length)
+  })
+})
 
 describe("certificaciones de Coursera", () => {
   it("se prueban con su enlace de verificación, no con un PDF en el repositorio", () => {
-    const verify = source.match(/verify: "https:\/\/coursera\.org\/verify\/[A-Z0-9]+"/g) ?? []
+    const verify = data.match(/verify: "https:\/\/coursera\.org\/verify\/[A-Z0-9]+"/g) ?? []
     expect(verify.length).toBeGreaterThanOrEqual(4)
     for (const name of ["Power BI", "Copilot in Excel", "Docker", "MCP"]) {
       expect(existsSync(new URL(`../../public/${name}.pdf`, import.meta.url))).toBe(false)
     }
   })
 
-  it("el enlace de verificación abre en otra pestaña de forma segura", () => {
-    expect(source).toMatch(/href=\{cert\.verify\}\s+target="_blank"\s+rel="noopener noreferrer"/)
+  it("todo enlace externo abre en otra pestaña de forma segura", () => {
+    expect(jsx).toMatch(/href=\{item\.verify\}\s+target="_blank"\s+rel="noopener noreferrer"/)
+    expect(jsx.match(/target="_blank"/g).length).toBe(jsx.match(/rel="noopener noreferrer"/g).length)
   })
 
-  it("orden: lo que ya estaba, Microsoft, Docker y MCP, y el SENA al final", () => {
-    const order = [
-      "Stay Ahead of the AI Curve",
-      "Data Analysis and Visualization with Power BI",
-      "Advanced Data Analysis & Visualization with Copilot in Excel",
-      "Introduction to Containers w/ Docker, Kubernetes & OpenShift",
-      "Build MCP Automation Projects with n8n: Connect AI Clients",
-      "Construcción de Bases de Datos con MySQL",
-    ].map(at)
-    expect([...order].sort((a, b) => a - b)).toEqual(order)
+  it("el SENA va al final", () => {
+    const ultimos = visibles.slice(-3)
+    expect(ultimos.every((c) => c.type === "sena")).toBe(true)
   })
 })
 
-describe("bloque de Google Cloud", () => {
-  const block = source.slice(source.indexOf("const GOOGLE_CLOUD = ["), source.indexOf("];", source.indexOf("const GOOGLE_CLOUD = [")))
+describe("bloques desplegables", () => {
+  const gc = CERTS.find((c) => c.iconType === "googlecloud")
 
-  it("tiene los 5 cursos, cada uno con su verificación en Coursera", () => {
-    expect(block.match(/verify: "https:\/\/coursera\.org\/verify\/[A-Z0-9]+"/g)).toHaveLength(5)
+  it("Google Cloud tiene los 5 cursos, cada uno con su verificación en Coursera", () => {
+    expect(gc.courses).toHaveLength(5)
+    expect(gc.courses.every((c) => /^https:\/\/coursera\.org\/verify\/[A-Z0-9]+$/.test(c.verify))).toBe(true)
   })
 
   it("no dice que tengo la certificación de Database Engineer", () => {
-    expect(source).toContain("Google Cloud: bases de datos en la nube")
-    expect(source).toContain("Google Cloud: cloud databases")
-    expect(source).not.toMatch(/gcTitle: "[^"]*Engineer|Database Engineer"|Ingenier/)
+    expect(gc.title).toEqual({ es: "Google Cloud: bases de datos en la nube", en: "Google Cloud: cloud databases" })
+    expect(source).not.toMatch(/Database Engineer"|Ingeniero de bases/)
   })
 
-  it("es un <details> cerrado por defecto, con el título en el <summary>", () => {
-    expect(source).toMatch(/<details className="cert-card cert-bloque[^"]*">/)
-    expect(source).not.toMatch(/<details[^>]*\bopen\b/)
-    expect(source).toMatch(/<summary[^>]*>[\s\S]*?<h3>\{t\.gcTitle\}<\/h3>/)
-  })
-
-  it("va después de Docker y MCP, y antes del SENA", () => {
-    const render = source.slice(source.indexOf("cert-grid-cursos\">"))
-    const cursos = render.indexOf("cursos.map(renderCard)")
-    const bloque = render.indexOf("<GoogleCloudBlock")
-    const sena = render.indexOf("sena.map(renderCard)")
-    expect(cursos).toBeGreaterThan(0)
-    expect(cursos < bloque && bloque < sena).toBe(true)
+  it("son <details> cerrados por defecto, con el título en el <summary>", () => {
+    expect(jsx).toMatch(/<details className="cert-card cert-bloque[^"]*">/)
+    expect(jsx).not.toMatch(/<details[^>]*\bopen\b/)
+    expect(jsx).toMatch(/<summary className="cert-bloque-summary">[\s\S]*?<h3[^>]*>[\s\S]*?<\/h3>[\s\S]*?<\/summary>/)
   })
 })

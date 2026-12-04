@@ -2,7 +2,7 @@
 // ninguna se escribe a mano. Los desgloses alimentan los gráficos de unidades
 // de cada tarjeta (un cuadro = una cosa contada).
 import { SITES } from "../config/sites"
-import { CERTS } from "./certificaciones"
+import { completos } from "./certificaciones"
 import { EXPERIENCIA, mesesDe } from "./experiencia"
 import { NEXUS } from "./nexus"
 
@@ -11,12 +11,14 @@ const periodo = (id) => EXPERIENCIA.find((e) => e.id === id)
 // Grupos de emisor que se muestran por nombre; el resto va a «otros»
 const EMISORES = ["IBM", "Google", "Microsoft", "Postman", "SENA"]
 const grupoDe = (issuer) => {
-  const nombre = (issuer ?? "").split(" · ")[0]
+  // Primera palabra: «Google Cloud · Coursera» es Google, «IBM · Coursera» es IBM
+  const nombre = (issuer ?? "").split(/[\s·]+/)[0]
   return EMISORES.includes(nombre) ? nombre : "otros"
 }
 
-// Cada tarjeta cuenta 1; el bloque de Google Cloud, con sus 5 cursos, cuenta 1 (Google)
-const gruposCerts = [...CERTS.map((c) => grupoDe(c.issuer)), "Google"]
+// Cada certificado, programa o bloque cuenta 1 (sus cursos no se suman aparte);
+// los programas en curso y los ocultos no cuentan
+const gruposCerts = completos.map((c) => grupoDe(c.issuer))
 
 export const CIFRAS = {
   // Suma de los periodos de experiencia del CV
