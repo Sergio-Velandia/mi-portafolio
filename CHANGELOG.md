@@ -6,6 +6,26 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.7.0] - 2026-12-03
+
+Certificaciones reorganizadas con lo de diciembre.
+
+### Añadido
+- **Microsoft Power BI Data Analyst** (certificado profesional, 8 cursos) en Destacados, con la lista de cursos desplegable. El último curso es la preparación del examen PL-300: el sitio no dice que se tenga esa certificación.
+- **Microsoft Data Analysis with SQL, Excel & Power BI** (especialización, 5 cursos) y **Agile with Atlassian Jira**, con su verificación en Coursera.
+- **En curso:** Microsoft Back-End Developer, 1 de 8 cursos (Database Integration and Management), con barra de avance calculada desde los cursos y enlace al programa. Microsoft Full-Stack Developer queda en los datos, oculto hasta tener cursos.
+- Etiqueta «Nuevo» en lo de diciembre, en español e inglés.
+- Habilidades: SQL Server y Jira y metodologías ágiles. Power BI indica «modelado en estrella, DAX y Power Query».
+
+### Cambiado
+- La sección va en este orden: destacados, en curso, programas agrupados (desplegables, cerrados por defecto), cursos sueltos y SENA.
+- Los cursos sueltos de Power BI y Excel pasan a su especialización; «Stay Ahead of the AI Curve», a Google AI Essentials; los dos de Postman, a un bloque; la especialización de JavaScript, a IBM Full-Stack. Ninguno se repite.
+- Cada certificado se describe con tipo, estado, destacado, nuevo y visible en `src/data/certificaciones.js`; el componente pinta bloques y programas en curso desde ahí.
+- «Mi trayectoria en números»: 13 certificados (antes 15). Cada programa o grupo de cursos cuenta como uno y lo que está en curso no cuenta.
+
+### Corregido
+- El título «Certificaciones» ya no se parte en pantallas de 375 px.
+
 ## [1.6.0] - 2026-11-29
 
 ### Añadido
@@ -141,7 +161,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.6.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.3.0...v1.4.0
