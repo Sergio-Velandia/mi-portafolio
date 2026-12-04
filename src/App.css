@@ -882,6 +882,8 @@ header {
 .certificaciones { padding: 140px 60px; background: var(--bg-raised); position: relative; }
 .certificaciones-inner { max-width: 1100px; margin: 0 auto; }
 .cert-header-sec { margin-bottom: 64px; }
+/* «Certificaciones» es una sola palabra larga: en móvil se ajusta para no partirla */
+@media (max-width: 480px) { .certificaciones .section-title { font-size: 7vw; } }
 
 .cert-grid-destacadas { 
   display: grid; 
@@ -987,6 +989,76 @@ header {
 .cert-bloque-tipo { font-size: 0.72rem; color: var(--accent); }
 .cert-bloque-nombre { font-size: 0.92rem; color: var(--text-primary); line-height: 1.4; }
 .cert-bloque-fecha { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+.cert-bloque-enlace { margin: 18px 0 0; }
+.cert-bloque-lista li.is-pendiente { opacity: 0.45; }
+.cert-bloque-lista li.is-pendiente .cert-bloque-tipo { color: var(--text-muted); }
+
+/* Etiqueta «Nuevo» y línea corta bajo el título */
+.cert-nuevo {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--border-accent);
+  border-radius: 999px;
+  font-family: var(--font-body, inherit);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  vertical-align: middle;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cert-header .cert-nuevo { margin-left: auto; margin-top: 2px; }
+.cert-resumen { margin: -12px 0 20px; font-size: 0.85rem; color: var(--text-secondary); }
+.cert-incluye { margin: -8px 0 20px; font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
+.cert-incluye .cert-cta { margin-left: 4px; font-size: 0.8rem; }
+
+/* Cursos de un programa, dentro de su tarjeta */
+.cert-cursos { margin: 0 0 22px; }
+.cert-cursos > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  border-radius: var(--radius-sm);
+}
+.cert-cursos > summary::-webkit-details-marker { display: none; }
+.cert-cursos > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.cert-cursos > summary .cert-bloque-flecha { margin-top: 0; }
+.cert-cursos[open] > summary .cert-bloque-flecha { transform: rotate(180deg); }
+.cert-cursos .cert-bloque-lista { margin-top: 12px; }
+.cert-card-destacada .cert-bloque-lista li { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 9px 0; }
+.cert-card-destacada .cert-bloque-tipo { display: none; }
+.cert-card-destacada .cert-bloque-nombre { font-size: 0.85rem; }
+
+/* Programa en curso: borde punteado, etiqueta y barra de avance */
+.cert-encurso { grid-column: 1 / -1; border-style: dashed; justify-content: flex-start; }
+.cert-encurso:hover { border-color: var(--border-accent); }
+.cert-estado {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px dashed var(--text-muted);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.cert-progreso { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; margin: -8px 0 20px; }
+.cert-progreso-texto { font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; }
+.cert-progreso-barra { display: block; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.cert-progreso-barra > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform var(--dur-slow, 600ms) var(--ease-out);
+}
 
 @media (max-width: 640px) {
   .cert-bloque-lista li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }

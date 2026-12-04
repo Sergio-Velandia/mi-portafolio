@@ -17,7 +17,7 @@ describe("modelo de datos", () => {
       expect(typeof c.isNew).toBe("boolean")
       expect(typeof c.isDestacada).toBe("boolean")
       expect(typeof c.visible).toBe("boolean")
-      expect(c.date).toMatch(/^\d{4}-\d{2}$/)
+      if (c.status === "completo") expect(c.date, en(c)).toMatch(/^\d{4}-\d{2}$/)
     }
   })
 
@@ -27,9 +27,11 @@ describe("modelo de datos", () => {
     }
   })
 
-  it("no hay certificados repetidos (ni sueltos dentro de un bloque)", () => {
-    const titulos = CERTS.flatMap((c) => [en(c), ...(c.courses ?? []).map((k) => k.title)])
+  it("no hay certificados repetidos (ni sueltos que ya estén dentro de un programa)", () => {
+    const titulos = CERTS.map(en)
     expect(new Set(titulos).size).toBe(titulos.length)
+    const cursos = new Set(CERTS.flatMap((c) => (c.courses ?? []).map((k) => k.title)))
+    expect(titulos.filter((x) => cursos.has(x))).toEqual([])
     const enlaces = CERTS.flatMap((c) => [c.verify, c.file, ...(c.courses ?? []).flatMap((k) => [k.verify, k.file])]).filter(Boolean)
     expect(new Set(enlaces).size).toBe(enlaces.length)
   })
@@ -52,6 +54,78 @@ describe("certificaciones de Coursera", () => {
   it("el SENA va al final", () => {
     const ultimos = visibles.slice(-3)
     expect(ultimos.every((c) => c.type === "sena")).toBe(true)
+  })
+})
+
+describe("orden y grupos (diciembre 2026)", () => {
+  const find = (title) => CERTS.find((c) => en(c) === title)
+
+  it("destacados, en curso, programas agrupados, cursos sueltos y SENA", () => {
+    expect(visibles.map(en)).toEqual([
+      "Microsoft Power BI Data Analyst",
+      "IBM Full-Stack JavaScript Developer",
+      "AI Automation Engineer",
+      "Microsoft Back-End Developer",
+      "Microsoft Data Analysis with SQL, Excel & Power BI",
+      "Google AI Essentials",
+      "Google Cloud: cloud databases",
+      "Postman: API testing and automation",
+      "Agile with Atlassian Jira",
+      "Introduction to Containers w/ Docker, Kubernetes & OpenShift",
+      "Build MCP Automation Projects with n8n: Connect AI Clients",
+      "Construcción de Bases de Datos con MySQL",
+      "Análisis Exploratorio de Datos en Python",
+      "Aplicaciones con Interfaz Gráfica en Java",
+    ])
+    expect(visibles.filter((c) => c.isDestacada).map(en)).toEqual(visibles.slice(0, 3).map(en))
+  })
+
+  it("Power BI Data Analyst: 8 cursos y el último es solo la preparación del examen", () => {
+    const pbi = find("Microsoft Power BI Data Analyst")
+    expect(pbi.verify).toBe("https://coursera.org/verify/professional-cert/F3AYT8PXPHI0")
+    expect(pbi.courses).toHaveLength(8)
+    expect(pbi.courses.at(-1).title).toBe("Microsoft PL-300 Exam Preparation and Practice")
+  })
+
+  it("nunca dice que tengo el PL-300 ni que soy Microsoft Certified", () => {
+    const pl300 = source.match(/PL-300/g) ?? []
+    expect(pl300.length).toBe(data.match(/PL-300 Exam Preparation and Practice"/g).length + 1) // +1: el comentario que lo advierte
+    expect(source).not.toMatch(/Microsoft Certified|certificado PL-300|PL-300 certified|Data Analyst Associate/i)
+  })
+
+  it("IBM Full-Stack absorbe la especialización de JavaScript con su PDF", () => {
+    const ibm = find("IBM Full-Stack JavaScript Developer")
+    expect(ibm.includes.file).toBe("JavaScript Programming with React, Node & MongoDB.pdf")
+    expect(existsSync(new URL(`../../public/${ibm.includes.file}`, import.meta.url))).toBe(true)
+  })
+
+  it("Back-End en curso: 1 de 8, con los pendientes sin enlace; Full-Stack oculto", () => {
+    const be = find("Microsoft Back-End Developer")
+    expect(be.status).toBe("en-curso")
+    expect(be.courses).toHaveLength(8)
+    const hechos = be.courses.filter((c) => c.done !== false)
+    expect(hechos.map((c) => c.title)).toEqual(["Database Integration and Management"])
+    expect(be.courses.filter((c) => c.done === false).every((c) => !c.verify && !c.file)).toBe(true)
+    const fs = find("Microsoft Full-Stack Developer")
+    expect([fs.visible, fs.status]).toEqual([false, "en-curso"])
+    expect(jsx).toContain("c.done !== false")
+  })
+
+  it("los cursos sueltos que ahora están en un programa ya no tienen tarjeta propia", () => {
+    for (const t of ["Stay Ahead of the AI Curve", "Data Analysis and Visualization with Power BI",
+      "Advanced Data Analysis & Visualization with Copilot in Excel", "JavaScript Programming with React, Node"]) {
+      expect(CERTS.some((c) => en(c) === t), t).toBe(false)
+    }
+  })
+
+  it("los de diciembre llevan la etiqueta «Nuevo», traducida", () => {
+    expect(CERTS.filter((c) => c.isNew).map(en)).toEqual([
+      "Microsoft Power BI Data Analyst",
+      "Microsoft Data Analysis with SQL, Excel & Power BI",
+      "Agile with Atlassian Jira",
+    ])
+    expect(jsx).toContain('isNew: "Nuevo"')
+    expect(jsx).toContain('isNew: "New"')
   })
 })
 

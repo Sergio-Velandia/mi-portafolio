@@ -92,8 +92,8 @@ function CourseList({ courses, t, lang }) {
   );
 }
 
-const Sub = ({ cert, t, lang }) => (
-  <span className="cert-cta-sub">
+const Sub = ({ cert, t, lang, className = "" }) => (
+  <span className={`cert-cta-sub ${className}`}>
     {cert.issuer ?? t.certificate}, {formatMonth(cert.date, lang)}
   </span>
 );
@@ -110,9 +110,11 @@ function Card({ cert, t, lang }) {
         <NewBadge show={cert.isNew} t={t} />
       </div>
 
+      {cert.summary && <p className="cert-resumen">{tr(cert.summary, lang)}</p>}
+
       {cert.includes && (
         <p className="cert-incluye">
-          {t.includes} <span lang="en">{cert.includes.title}</span>{" "}
+          {t.includes} <span lang="en">{cert.includes.title}</span> ({cert.includes.issuer}){" "}
           <CertLink item={cert.includes} title={cert.includes.title} t={t} short />
         </p>
       )}
@@ -149,7 +151,7 @@ function Block({ cert, t, lang }) {
         </h3>
         <span className="cert-bloque-resumen">{tr(cert.summary, lang)}</span>
         <FaChevronDown className="cert-bloque-flecha" aria-hidden="true" />
-        <Sub cert={cert} t={t} lang={lang} />
+        <Sub cert={cert} t={t} lang={lang} className="cert-bloque-emisor" />
       </summary>
 
       {(cert.verify || cert.file) && (
