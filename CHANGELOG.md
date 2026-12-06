@@ -6,6 +6,16 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.8.0] - 2026-12-06
+
+### Añadido
+- **Microsoft Back-End Developer** (certificado profesional, 8 cursos) completo: pasa de «En curso» a Destacados, con su verificación en Coursera y la lista de cursos desplegable.
+- Habilidad **C# y .NET** (APIs web, autenticación y despliegue), respaldada por ese certificado.
+
+### Cambiado
+- Destacados en dos columnas, para que los cuatro queden parejos.
+- «Mi trayectoria en números»: 14 certificados (Microsoft, 3).
+
 ## [1.7.0] - 2026-12-03
 
 Certificaciones reorganizadas con lo de diciembre.
@@ -161,7 +171,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.7.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.4.0...v1.5.0
