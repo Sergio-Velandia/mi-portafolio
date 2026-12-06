@@ -888,7 +888,7 @@ header {
 
 .cert-grid-destacadas { 
   display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); 
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); 
   gap: 24px; 
   margin-bottom: 40px;
 }

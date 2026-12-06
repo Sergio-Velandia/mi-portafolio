@@ -23,6 +23,28 @@ const base = { isNew: false, status: "completo", visible: true, isDestacada: fal
 
 export const CERTS = [
   // ── 1. Destacados ────────────────────────────────────────────
+  {
+    ...base,
+    title: "Microsoft Back-End Developer",
+    summary: { es: "Certificado profesional · 8 cursos", en: "Professional Certificate · 8 courses" },
+    issuer: "Microsoft · Coursera",
+    date: "2026-12",
+    type: "programa",
+    verify: "https://coursera.org/verify/professional-cert/4QCQBW8KCE8H",
+    iconType: "microsoft",
+    isDestacada: true,
+    isNew: true,
+    courses: [
+      { title: "Foundations of Coding Back-End", type: "curso" },
+      { title: "Introduction to Programming With C#", type: "curso" },
+      { title: "Back-End Development with .NET", type: "curso" },
+      { title: "Database Integration and Management", type: "curso", date: "2026-12", verify: "https://coursera.org/verify/P686KMPYFHB6" },
+      { title: "Security and Authentication", type: "curso" },
+      { title: "Performance Optimization and Scalability", type: "curso" },
+      { title: "Data Structures and Algorithms", type: "curso" },
+      { title: "Deployment and DevOps", type: "curso" },
+    ],
+  },
   // El último curso es solo la preparación del examen PL-300: no es la
   // certificación de Microsoft. No decir en ningún sitio que se tiene.
   {
@@ -76,25 +98,6 @@ export const CERTS = [
   // ── 2. En curso ──────────────────────────────────────────────
   // No cuentan en las cifras. Al terminar uno: status: "completo", su verify,
   // done de cada curso e isDestacada: true, y sube solo a Destacados.
-  {
-    ...base,
-    title: "Microsoft Back-End Developer",
-    issuer: "Microsoft · Coursera",
-    type: "programa",
-    status: "en-curso",
-    program: "https://www.coursera.org/specializations/microsoft-back-end-developer",
-    iconType: "microsoft",
-    courses: [
-      { title: "Foundations of Coding Back-End", type: "curso", done: false },
-      { title: "Introduction to Programming With C#", type: "curso", done: false },
-      { title: "Back-End Development with .NET", type: "curso", done: false },
-      { title: "Database Integration and Management", type: "curso", date: "2026-12", verify: "https://coursera.org/verify/P686KMPYFHB6", isNew: true },
-      { title: "Security and Authentication", type: "curso", done: false },
-      { title: "Performance Optimization and Scalability", type: "curso", done: false },
-      { title: "Data Structures and Algorithms", type: "curso", done: false },
-      { title: "Deployment and DevOps", type: "curso", done: false },
-    ],
-  },
   {
     ...base,
     title: "Microsoft Full-Stack Developer",

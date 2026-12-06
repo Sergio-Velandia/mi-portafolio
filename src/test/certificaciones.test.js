@@ -62,10 +62,10 @@ describe("orden y grupos (diciembre 2026)", () => {
 
   it("destacados, en curso, programas agrupados, cursos sueltos y SENA", () => {
     expect(visibles.map(en)).toEqual([
+      "Microsoft Back-End Developer",
       "Microsoft Power BI Data Analyst",
       "IBM Full-Stack JavaScript Developer",
       "AI Automation Engineer",
-      "Microsoft Back-End Developer",
       "Microsoft Data Analysis with SQL, Excel & Power BI",
       "Google AI Essentials",
       "Google Cloud: cloud databases",
@@ -77,7 +77,7 @@ describe("orden y grupos (diciembre 2026)", () => {
       "Análisis Exploratorio de Datos en Python",
       "Aplicaciones con Interfaz Gráfica en Java",
     ])
-    expect(visibles.filter((c) => c.isDestacada).map(en)).toEqual(visibles.slice(0, 3).map(en))
+    expect(visibles.filter((c) => c.isDestacada).map(en)).toEqual(visibles.slice(0, 4).map(en))
   })
 
   it("Power BI Data Analyst: 8 cursos y el último es solo la preparación del examen", () => {
@@ -99,13 +99,12 @@ describe("orden y grupos (diciembre 2026)", () => {
     expect(existsSync(new URL(`../../public/${ibm.includes.file}`, import.meta.url))).toBe(true)
   })
 
-  it("Back-End en curso: 1 de 8, con los pendientes sin enlace; Full-Stack oculto", () => {
+  it("Back-End completo (dic 2026): destacado, con su verificación y los 8 cursos", () => {
     const be = find("Microsoft Back-End Developer")
-    expect(be.status).toBe("en-curso")
+    expect([be.status, be.isDestacada]).toEqual(["completo", true])
+    expect(be.verify).toBe("https://coursera.org/verify/professional-cert/4QCQBW8KCE8H")
     expect(be.courses).toHaveLength(8)
-    const hechos = be.courses.filter((c) => c.done !== false)
-    expect(hechos.map((c) => c.title)).toEqual(["Database Integration and Management"])
-    expect(be.courses.filter((c) => c.done === false).every((c) => !c.verify && !c.file)).toBe(true)
+    expect(be.courses.every((c) => c.done !== false)).toBe(true)
     const fs = find("Microsoft Full-Stack Developer")
     expect([fs.visible, fs.status]).toEqual([false, "en-curso"])
     expect(jsx).toContain("c.done !== false")
@@ -120,6 +119,7 @@ describe("orden y grupos (diciembre 2026)", () => {
 
   it("los de diciembre llevan la etiqueta «Nuevo», traducida", () => {
     expect(CERTS.filter((c) => c.isNew).map(en)).toEqual([
+      "Microsoft Back-End Developer",
       "Microsoft Power BI Data Analyst",
       "Microsoft Data Analysis with SQL, Excel & Power BI",
       "Agile with Atlassian Jira",

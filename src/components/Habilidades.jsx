@@ -4,7 +4,7 @@ import {
 } from "react-icons/fa"
 import {
   SiTypescript, SiTailwindcss, SiFirebase, SiPostgresql, SiMysql, SiMongodb,
-  SiN8N, SiPostman, SiGooglecloud, SiVitest, SiGit, SiJira
+  SiN8N, SiPostman, SiGooglecloud, SiVitest, SiGit, SiJira, SiDotnet
 } from "react-icons/si"
 import { TbApi, TbRobot, TbChartBar, TbDatabase } from "react-icons/tb"
 import { initSkillsFloat, FLOAT_SIZES } from "../skillsFloat"
@@ -26,6 +26,7 @@ const TECH_ICONS = {
   react:       FaReact,
   tailwind:    SiTailwindcss,
   nodejs:      FaNodeJs,
+  dotnet:      SiDotnet,
   firebase:    SiFirebase,
   postgresql:  SiPostgresql,
   mysql:       SiMysql,
@@ -62,6 +63,10 @@ const skillCategories = [
     categoria: { es: "Backend y bases de datos", en: "Backend & databases" },
     skills: [
       { nombre: "Node.js",    color: "#3c873a", tech: "nodejs" },
+      {
+        nombre: { es: "C# y .NET", en: "C# & .NET" }, color: "#512bd4", tech: "dotnet",
+        detalle: { es: "APIs web, autenticación y despliegue", en: "web APIs, authentication and deployment" },
+      },
       { nombre: { es: "Firebase (Auth y Firestore)", en: "Firebase (Auth & Firestore)" }, color: "#FFCA28", tech: "firebase" },
       { nombre: "PostgreSQL / Cloud SQL", color: "#336791", tech: "postgresql" },
       { nombre: "MySQL",      color: "#4479a1", tech: "mysql"   },

@@ -8,7 +8,7 @@ describe("habilidades", () => {
   it("cuatro columnas con las habilidades respaldadas por proyectos o certificados", () => {
     expect(techs).toEqual([
       "typescript", "javascript", "react", "tailwind",
-      "nodejs", "firebase", "postgresql", "mysql", "sqlserver", "mongodb",
+      "nodejs", "dotnet", "firebase", "postgresql", "mysql", "sqlserver", "mongodb",
       "n8n", "agentesia", "apisrest", "postman",
       "googlecloud", "powerbi", "docker", "vitest", "jira", "git",
     ])
