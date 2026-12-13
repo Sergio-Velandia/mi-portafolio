@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.9.1] - 2026-12-12
+
+### Corregido
+- Los íconos de fondo de «Habilidades»: el parallax los sacaba de su columna (quedaban ocultos) y el de JavaScript aparecía suelto bajo la lista de «Frontend». Ahora cada uno queda en su columna, detrás de las tarjetas.
+
 ## [1.9.0] - 2026-12-12
 
 ### Añadido
@@ -181,7 +186,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.6.0...v1.7.0
