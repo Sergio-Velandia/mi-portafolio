@@ -6,6 +6,16 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.9.0] - 2026-12-12
+
+### Añadido
+- **Microsoft Full-Stack Developer** (certificado profesional, 12 cursos) completo: primero en Destacados y a toda la fila, con su verificación en Coursera y la lista de cursos desplegable.
+
+### Cambiado
+- Con un número impar de destacados, el primero ocupa toda la fila.
+- La habilidad C# y .NET menciona Blazor, respaldado por el curso del programa.
+- «Mi trayectoria en números»: 15 certificados (Microsoft, 4).
+
 ## [1.8.0] - 2026-12-06
 
 ### Añadido
@@ -171,7 +181,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.8.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.5.0...v1.6.0
