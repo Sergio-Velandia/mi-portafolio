@@ -7,7 +7,7 @@ import {
   SiN8N, SiPostman, SiGooglecloud, SiVitest, SiGit, SiJira, SiDotnet
 } from "react-icons/si"
 import { TbApi, TbRobot, TbChartBar, TbDatabase } from "react-icons/tb"
-import { initSkillsFloat, FLOAT_SIZES } from "../skillsFloat"
+import { initSkillsFloat } from "../skillsFloat"
 import "../App.css"
 import { useLang } from "../i18n"
 
@@ -56,7 +56,6 @@ const skillCategories = [
       { nombre: "React",        color: "#61dafb", tech: "react"      },
       { nombre: "Tailwind CSS", color: "#38bdf8", tech: "tailwind"   },
     ],
-    floatIcons: ["typescript", "javascript", "react", "tailwind"],
   },
   {
     id: "backend",
@@ -73,7 +72,6 @@ const skillCategories = [
       { nombre: "SQL Server", color: "#cc2927", tech: "sqlserver" },
       { nombre: "MongoDB",    color: "#47A248", tech: "mongodb" },
     ],
-    floatIcons: ["nodejs", "firebase", "postgresql", "mongodb"],
   },
   {
     id: "ia",
@@ -84,7 +82,6 @@ const skillCategories = [
       { nombre: { es: "APIs REST y webhooks", en: "REST APIs & webhooks" }, color: "#00a2ff", tech: "apisrest" },
       { nombre: "Postman", color: "#FF6C37", tech: "postman" },
     ],
-    floatIcons: ["n8n", "agentesia", "apisrest", "postman"],
   },
   {
     id: "datos",
@@ -100,26 +97,13 @@ const skillCategories = [
       { nombre: { es: "Jira y metodologías ágiles", en: "Jira & agile methods" }, color: "#2684ff", tech: "jira" },
       { nombre: { es: "Git y GitHub", en: "Git & GitHub" }, color: "#f1502f", tech: "git" },
     ],
-    floatIcons: ["googlecloud", "powerbi", "docker", "git"],
   },
-]
-
-// Posiciones de los iconos flotantes dentro de cada columna (% relativo)
-// size viene de FLOAT_SIZES exportado en skillsFloat.js
-const FLOAT_POSITIONS = [
-  { top: "10%", left: "68%", opacity: 0.12 },
-  { top: "36%", left: "8%",  opacity: 0.10 },
-  { top: "63%", left: "52%", opacity: 0.13 },
-  { top: "80%", left: "20%", opacity: 0.10 },
 ]
 
 export default function Habilidades() {
   const { lang } = useLang()
   useEffect(() => {
-    const cleanup = initSkillsFloat()
-    return () => {
-      if (typeof cleanup === "function") cleanup()
-    }
+    initSkillsFloat()
   }, [])
 
   return (
@@ -145,51 +129,8 @@ export default function Habilidades() {
             <div
               key={columna.id}
               className="skill-column"
-              style={{ position: "relative", overflow: "visible", alignSelf: "start" }}
+              style={{ position: "relative" }}
             >
-              {/* ── Capa de iconos flotantes de fondo ── */}
-              <div
-                className="habilidades-bg-column"
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  pointerEvents: "none",
-                  zIndex: 0,
-                  willChange: "transform",
-                  overflow: "hidden",
-                }}
-              >
-                {columna.floatIcons.map((tech, i) => {
-                  const IconComp = TECH_ICONS[tech]
-                  if (!IconComp) return null
-                  const pos = FLOAT_POSITIONS[i] ?? FLOAT_POSITIONS[0]
-                  const size = FLOAT_SIZES[i] ?? 48
-                  return (
-                    <div
-                      key={tech}
-                      className="skills-float-icon"
-                      data-tech={tech}
-                      style={{
-                        position: "absolute",
-                        top: pos.top,
-                        left: pos.left,
-                        opacity: pos.opacity,
-                        color: "var(--text-secondary)",
-                        // position:relative necesario para el tooltip hijo absoluto
-                        // (se combina con el absolute del contenedor vía inset:0)
-                        transition:
-                          "opacity 0.25s ease, color 0.25s ease",
-                        transformOrigin: "top left",
-                      }}
-                    >
-                      {/* El svg no debe bloquear pointer-events del wrapper */}
-                      <IconComp size={size} style={{ pointerEvents: "none", display: "block" }} />
-                    </div>
-                  )
-                })}
-              </div>
-
               {/* ── Título de la columna ── */}
               <h3
                 style={{

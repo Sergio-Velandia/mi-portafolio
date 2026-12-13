@@ -29,22 +29,23 @@ describe("habilidades", () => {
     expect(source).not.toMatch(/GitHub Actions|githubactions/i)
   })
 
-  it("cada habilidad tiene ícono y cada columna, 4 íconos flotantes", () => {
+  it("cada habilidad tiene ícono", () => {
     const icons = source.slice(source.indexOf("const TECH_ICONS = {"), source.indexOf("const skillCategories"))
     for (const t of techs) expect(icons, t).toMatch(new RegExp(`\\b${t}:`))
-    expect(source.match(/floatIcons: \[("\w+",? ?){4}\]/g)).toHaveLength(4)
   })
 })
 
-describe("íconos flotantes de fondo", () => {
+describe("sin íconos flotantes de fondo", () => {
   const float = readFileSync(new URL("../skillsFloat.js", import.meta.url), "utf8")
+  const css = readFileSync(new URL("../App.css", import.meta.url), "utf8")
 
-  it("el parallax solo mueve en vertical: no recalcula la posición fuera de la columna", () => {
-    expect(float).toContain("translate3d(0, ${-offset * speed}px, 0)")
-    expect(float).not.toMatch(/baseX|sectionRect|style.left = '0'/)
+  it("no quedan siluetas detrás de las tarjetas", () => {
+    expect(source).not.toMatch(/floatIcons|habilidades-bg-column|skills-float-icon/)
+    expect(float).not.toMatch(/skills-float-icon|fi-tooltip|parallax/i)
+    expect(css).not.toMatch(/skills-float-icon|fi-tooltip/)
   })
 
-  it("cada columna mide lo que sus tarjetas, así ningún ícono cae en el hueco de abajo", () => {
-    expect(source).toContain('alignSelf: "start"')
+  it("el relieve sigue tomando el color de marca al pasar sobre la tarjeta", () => {
+    expect(float).toContain("card.style.setProperty('--tech-color', brandColor)")
   })
 })

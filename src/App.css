@@ -558,45 +558,6 @@ header {
 /* .skill-dot sigue existiendo como fallback por si falla el icono */
 .skill-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; opacity: 0.9; }
 
-/* ── Skills: iconos flotantes de fondo ─────────────────────── */
-.skills-float-icon {
-  /* pointer-events: auto → el wrapper recibe hover para el tooltip.
-     El SVG interno tiene pointer-events:none via inline style. */
-  user-select: none;
-  position: relative; /* contexto para el tooltip hijo absoluto */
-  cursor: default;
-}
-/* Estado activo (inyectado por initSkillsHoverLink) */
-.skills-float-icon.is-active {
-  opacity: 0.5 !important;
-  color: var(--tech-color, var(--text-secondary)) !important;
-}
-
-/* ── Tooltip del icono flotante ────────────────────────────── */
-.fi-tooltip {
-  position: absolute;
-  bottom: calc(100% + 6px); /* justo arriba del icono */
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  white-space: nowrap;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: var(--bg-card);
-  border: 1px solid var(--tip-color, var(--border));
-  color: var(--tip-color, var(--text-secondary));
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none; /* nunca roba clicks/hover a las cards */
-  transition: opacity 150ms ease, transform 150ms ease;
-  z-index: 10;
-}
-.fi-tooltip--show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
 /* ── Skills: blur de entrada sincronizado con stagger ──────── */
 .card-blur-in {
   transition:
@@ -624,10 +585,6 @@ header {
 @media (prefers-reduced-motion: reduce) {
   .card-blur-in { filter: none; }
   .skill-dot.dot-pulse { animation: none; }
-  .skills-float-icon { display: none; }
-  .fi-tooltip { display: none; }
-  /* Sin color de marca en fondo cuando hay reduced motion */
-  .skills-float-icon.is-active { color: var(--text-muted) !important; }
   /* Sin desplazamiento: el grosor solo cambia de color */
   .habilidad-card:hover, .habilidad-card--active {
     transform: none;
