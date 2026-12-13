@@ -23,6 +23,33 @@ const base = { isNew: false, status: "completo", visible: true, isDestacada: fal
 
 export const CERTS = [
   // ── 1. Destacados ────────────────────────────────────────────
+  // Si son impares, el primero ocupa toda la fila (ver .cert-grid-destacadas).
+  {
+    ...base,
+    title: "Microsoft Full-Stack Developer",
+    summary: { es: "Certificado profesional · 12 cursos", en: "Professional Certificate · 12 courses" },
+    issuer: "Microsoft · Coursera",
+    date: "2026-12",
+    type: "programa",
+    verify: "https://coursera.org/verify/professional-cert/8ZJJTIQY6VRG",
+    iconType: "microsoft",
+    isDestacada: true,
+    isNew: true,
+    courses: [
+      { title: "Foundations of Coding Full-Stack", type: "curso" },
+      { title: "Introduction to Programming With C#", type: "curso" },
+      { title: "Introduction to Web Development", type: "curso" },
+      { title: "Blazor for Front-End Development", type: "curso" },
+      { title: "Back-End Development with .NET", type: "curso" },
+      { title: "Database Integration and Management", type: "curso" },
+      { title: "Full-Stack Integration", type: "curso" },
+      { title: "Security and Authentication", type: "curso" },
+      { title: "Performance Optimization and Scalability", type: "curso" },
+      { title: "Data Structures and Algorithms", type: "curso" },
+      { title: "Deployment and DevOps", type: "curso" },
+      { title: "Full-Stack Developer Capstone Project", type: "curso" },
+    ],
+  },
   {
     ...base,
     title: "Microsoft Back-End Developer",
@@ -98,17 +125,7 @@ export const CERTS = [
   // ── 2. En curso ──────────────────────────────────────────────
   // No cuentan en las cifras. Al terminar uno: status: "completo", su verify,
   // done de cada curso e isDestacada: true, y sube solo a Destacados.
-  {
-    ...base,
-    title: "Microsoft Full-Stack Developer",
-    issuer: "Microsoft · Coursera",
-    type: "programa",
-    status: "en-curso",
-    visible: false, // se muestra cuando tenga su primer curso
-    program: "https://www.coursera.org/specializations/microsoft-full-stack-developer",
-    iconType: "microsoft",
-    courses: [],
-  },
+  // Ahora no hay ninguno: la sección no se muestra mientras esté vacía.
 
   // ── 3. Programas agrupados (desplegables, cerrados por defecto) ──
   {

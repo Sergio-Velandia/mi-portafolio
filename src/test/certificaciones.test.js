@@ -62,6 +62,7 @@ describe("orden y grupos (diciembre 2026)", () => {
 
   it("destacados, en curso, programas agrupados, cursos sueltos y SENA", () => {
     expect(visibles.map(en)).toEqual([
+      "Microsoft Full-Stack Developer",
       "Microsoft Back-End Developer",
       "Microsoft Power BI Data Analyst",
       "IBM Full-Stack JavaScript Developer",
@@ -77,7 +78,7 @@ describe("orden y grupos (diciembre 2026)", () => {
       "Análisis Exploratorio de Datos en Python",
       "Aplicaciones con Interfaz Gráfica en Java",
     ])
-    expect(visibles.filter((c) => c.isDestacada).map(en)).toEqual(visibles.slice(0, 4).map(en))
+    expect(visibles.filter((c) => c.isDestacada).map(en)).toEqual(visibles.slice(0, 5).map(en))
   })
 
   it("Power BI Data Analyst: 8 cursos y el último es solo la preparación del examen", () => {
@@ -105,9 +106,16 @@ describe("orden y grupos (diciembre 2026)", () => {
     expect(be.verify).toBe("https://coursera.org/verify/professional-cert/4QCQBW8KCE8H")
     expect(be.courses).toHaveLength(8)
     expect(be.courses.every((c) => c.done !== false)).toBe(true)
-    const fs = find("Microsoft Full-Stack Developer")
-    expect([fs.visible, fs.status]).toEqual([false, "en-curso"])
     expect(jsx).toContain("c.done !== false")
+  })
+
+  it("Full-Stack completo (dic 2026): primero en destacados, con su verificación y los 12 cursos", () => {
+    const fs = find("Microsoft Full-Stack Developer")
+    expect([fs.status, fs.isDestacada, fs.visible]).toEqual(["completo", true, true])
+    expect(fs.verify).toBe("https://coursera.org/verify/professional-cert/8ZJJTIQY6VRG")
+    expect(fs.courses).toHaveLength(12)
+    expect(visibles[0]).toBe(fs)
+    expect(CERTS.some((c) => c.status === "en-curso")).toBe(false)
   })
 
   it("los cursos sueltos que ahora están en un programa ya no tienen tarjeta propia", () => {
@@ -119,6 +127,7 @@ describe("orden y grupos (diciembre 2026)", () => {
 
   it("los de diciembre llevan la etiqueta «Nuevo», traducida", () => {
     expect(CERTS.filter((c) => c.isNew).map(en)).toEqual([
+      "Microsoft Full-Stack Developer",
       "Microsoft Back-End Developer",
       "Microsoft Power BI Data Analyst",
       "Microsoft Data Analysis with SQL, Excel & Power BI",

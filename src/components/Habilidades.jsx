@@ -65,7 +65,7 @@ const skillCategories = [
       { nombre: "Node.js",    color: "#3c873a", tech: "nodejs" },
       {
         nombre: { es: "C# y .NET", en: "C# & .NET" }, color: "#512bd4", tech: "dotnet",
-        detalle: { es: "APIs web, autenticación y despliegue", en: "web APIs, authentication and deployment" },
+        detalle: { es: "APIs web, Blazor, autenticación y despliegue", en: "web APIs, Blazor, authentication and deployment" },
       },
       { nombre: { es: "Firebase (Auth y Firestore)", en: "Firebase (Auth & Firestore)" }, color: "#FFCA28", tech: "firebase" },
       { nombre: "PostgreSQL / Cloud SQL", color: "#336791", tech: "postgresql" },

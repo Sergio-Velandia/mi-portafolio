@@ -911,6 +911,9 @@ header {
 }
 .cert-card:hover { border-color: var(--border-accent); }
 
+/* Con un número impar de destacados, el primero ocupa toda la fila */
+.cert-grid-destacadas > .cert-card:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+
 .cert-card-destacada {
   padding: 35px 32px;
   border-color: var(--border-accent);
