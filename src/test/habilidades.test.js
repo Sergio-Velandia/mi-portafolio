@@ -35,3 +35,16 @@ describe("habilidades", () => {
     expect(source.match(/floatIcons: \[("\w+",? ?){4}\]/g)).toHaveLength(4)
   })
 })
+
+describe("íconos flotantes de fondo", () => {
+  const float = readFileSync(new URL("../skillsFloat.js", import.meta.url), "utf8")
+
+  it("el parallax solo mueve en vertical: no recalcula la posición fuera de la columna", () => {
+    expect(float).toContain("translate3d(0, ${-offset * speed}px, 0)")
+    expect(float).not.toMatch(/baseX|sectionRect|style.left = '0'/)
+  })
+
+  it("cada columna mide lo que sus tarjetas, así ningún ícono cae en el hueco de abajo", () => {
+    expect(source).toContain('alignSelf: "start"')
+  })
+})

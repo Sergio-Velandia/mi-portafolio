@@ -76,10 +76,16 @@ const TECH_NAMES = {
   git:         'Git y GitHub',
 }
 
-// ── 1. PARALLAX POR ICONO (Bug fix: posición absoluta) ────────
-// Captura baseY de cada icono UNA vez, luego en cada frame calcula:
-//   translateY = scrollRelativo * velocidadDeColumna
-// y reescribe el transform COMPLETO (nunca acumula sobre anterior).
+// ── 1. PARALLAX POR ICONO ────────────────────────────────────
+// Cada icono queda donde lo pone su CSS (top/left en % de SU columna) y el
+// parallax solo le suma un desplazamiento vertical. Antes se calculaba la
+// posición respecto a la sección y se aplicaba dentro de la columna: los
+// iconos salían de su columna (ocultos) y alguno caía en el hueco bajo la
+// lista, como el de JavaScript bajo «Frontend».
+// El desplazamiento es 0 con la sección centrada en pantalla y se reescribe
+// completo en cada frame (nunca se acumula).
+const PARALLAX_FACTOR = 0.5
+
 export function initSkillsParallax() {
   if (reduced()) return
 
@@ -88,25 +94,9 @@ export function initSkillsParallax() {
 
   // Recopilar todos los iconos flotantes con su velocidad de columna
   const iconEntries = []
-  const bgColumns = section.querySelectorAll('.habilidades-bg-column')
-
-  bgColumns.forEach((bgCol, colIdx) => {
-    const speed = COLUMN_SPEEDS[colIdx] ?? 0.05
-    const icons = bgCol.querySelectorAll('.skills-float-icon')
-    icons.forEach((icon) => {
-      // baseX y baseY: posición del icono relativa a la sección,
-      // calculada UNA sola vez antes de cualquier transform.
-      // Como los iconos tienen top/left en % sobre el bgCol que
-      // está position:absolute inset:0, sus coordenadas base son
-      // las que ya tiene por CSS — las leemos en coordenadas de
-      // viewport y las convertimos a relativas a la sección.
-      const sectionRect = section.getBoundingClientRect()
-      const iconRect = icon.getBoundingClientRect()
-      const baseX = iconRect.left - sectionRect.left + window.scrollX
-      const baseY = iconRect.top  - sectionRect.top  + window.scrollY
-
-      iconEntries.push({ el: icon, baseX, baseY, speed })
-    })
+  section.querySelectorAll('.habilidades-bg-column').forEach((bgCol, colIdx) => {
+    const speed = (COLUMN_SPEEDS[colIdx] ?? 0.05) * PARALLAX_FACTOR
+    bgCol.querySelectorAll('.skills-float-icon').forEach((el) => iconEntries.push({ el, speed }))
   })
 
   if (!iconEntries.length) return
@@ -115,36 +105,17 @@ export function initSkillsParallax() {
   let raf = null
 
   const update = () => {
-    const rect = section.getBoundingClientRect()
-
-    // Detener cálculo cuando la sección no está en viewport
-    if (rect.bottom < 0 || rect.top > window.innerHeight) {
-      ticking = false
-      return
-    }
-
-    // scrollY relativo al punto de entrada de la sección en viewport
-    const relY = window.scrollY - section.offsetTop
-
-    iconEntries.forEach(({ el, baseX, baseY, speed }) => {
-      // Posición nueva = base + desplazamiento de parallax
-      // Reescribe el transform COMPLETO — nunca += sobre valor anterior
-      const dy = relY * speed
-      el.style.transform = `translate3d(${baseX}px, ${baseY + dy}px, 0)`
-    })
-
     ticking = false
+    const rect = section.getBoundingClientRect()
+    // Fuera de pantalla no se calcula nada
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return
+    const offset = rect.top + rect.height / 2 - window.innerHeight / 2
+    iconEntries.forEach(({ el, speed }) => {
+      el.style.transform = `translate3d(0, ${-offset * speed}px, 0)`
+    })
   }
 
-  // Posicionar iconos con transform desde el inicio
-  // (quitamos top/left de la lógica visual — el transform lo maneja todo)
-  // Ejecutar un primer frame inmediatamente
-  const initialRelY = window.scrollY - section.offsetTop
-  iconEntries.forEach(({ el, baseX, baseY, speed }) => {
-    el.style.top  = '0'
-    el.style.left = '0'
-    el.style.transform = `translate3d(${baseX}px, ${baseY + initialRelY * speed}px, 0)`
-  })
+  update()
 
   const onScroll = () => {
     if (ticking) return

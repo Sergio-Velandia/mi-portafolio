@@ -145,7 +145,7 @@ export default function Habilidades() {
             <div
               key={columna.id}
               className="skill-column"
-              style={{ position: "relative", overflow: "visible" }}
+              style={{ position: "relative", overflow: "visible", alignSelf: "start" }}
             >
               {/* ── Capa de iconos flotantes de fondo ── */}
               <div
