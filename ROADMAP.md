@@ -8,7 +8,6 @@ Pendientes del portafolio, ordenados por prioridad. Lo hecho se registra en el [
 - **Verificar EmailJS.** En el panel: que `sergio-velandia.dev` esté en los dominios permitidos y que la plantilla del portafolio tenga como *To Email* `contacto@sergio-velandia.dev` (puede ser una plantilla antigua, distinta de la de Moss Nexus). Después, enviar un mensaje de prueba desde el sitio en vivo en español y en inglés.
 
 - **Probar la pantalla de entrada en un teléfono real.** Se verificó en Chrome con tamaños de teléfono, no en un dispositivo.
-- **Actualizar el CV.** No menciona Moss Taste.
 
 ## Prioridad media
 

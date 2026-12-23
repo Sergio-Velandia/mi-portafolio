@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.9.3] - 2026-12-23
+
+### Cambiado
+- El CV del botón «Descargar CV» es la versión del 23 de diciembre de 2026: desarrollador full-stack con .NET y React, estudiante de último semestre, con Vitae Tech como primer proyecto. Sigue sin teléfono, con el correo del dominio.
+
 ## [1.9.2] - 2026-12-12
 
 ### Eliminado
@@ -191,7 +196,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.2...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.3...HEAD
+[1.9.3]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.8.0...v1.9.0
