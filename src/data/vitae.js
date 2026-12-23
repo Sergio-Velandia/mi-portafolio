@@ -42,7 +42,7 @@ export const VITAE = {
       pilares: [
         { nombre: "Cada empresa ve solo lo suyo", desc: "El aislamiento vive en un solo lugar, los filtros globales de EF Core: un equipo de otra empresa responde 404, como si no existiera." },
         { nombre: "Historial que no se borra",    desc: "PostgreSQL impide editar o borrar eventos; una corrección guarda la versión anterior y el motivo." },
-        { nombre: "Más de 550 pruebas",           desc: "559 en la v0.4.0: 301 del backend contra PostgreSQL real, 245 del frontend y 13 de punta a punta con revisión de accesibilidad. Todas corren en la CI." },
+        { nombre: "Más de 550 pruebas",           desc: "559 en la v0.4.0: 301 del backend con xUnit contra PostgreSQL real, 245 del frontend con Vitest y 13 de punta a punta en Playwright, con revisión de accesibilidad. Todas corren en la CI." },
         { nombre: "PDF y QR",                     desc: "Historial y orden de servicio en PDF, y una etiqueta con QR que abre la hoja de vida del equipo, probada con un celular real." },
       ],
     },
@@ -66,7 +66,7 @@ export const VITAE = {
       pilares: [
         { nombre: "Each company sees only its own", desc: "Isolation lives in one place, EF Core global query filters: a computer from another company returns 404, as if it didn't exist." },
         { nombre: "History that can't be erased",   desc: "PostgreSQL blocks editing or deleting events; a correction keeps the previous version and the reason." },
-        { nombre: "Over 550 tests",                 desc: "559 in v0.4.0: 301 backend tests against a real PostgreSQL, 245 frontend tests and 13 end-to-end tests with accessibility checks. All of them run in CI." },
+        { nombre: "Over 550 tests",                 desc: "559 in v0.4.0: 301 backend tests with xUnit against a real PostgreSQL, 245 frontend tests with Vitest and 13 end-to-end tests in Playwright, with accessibility checks. All of them run in CI." },
         { nombre: "PDF and QR",                     desc: "Service history and work order as PDFs, and a QR asset tag that opens the computer's service record, tested with a real phone." },
       ],
     },

@@ -6,7 +6,7 @@ import {
   SiTypescript, SiTailwindcss, SiFirebase, SiPostgresql, SiMysql, SiMongodb,
   SiN8N, SiPostman, SiGooglecloud, SiVitest, SiGit, SiJira, SiDotnet
 } from "react-icons/si"
-import { TbApi, TbRobot, TbChartBar, TbDatabase } from "react-icons/tb"
+import { TbApi, TbRobot, TbChartBar, TbDatabase, TbTestPipe, TbBrowserCheck } from "react-icons/tb"
 import { initSkillsFloat } from "../skillsFloat"
 import "../App.css"
 import { useLang } from "../i18n"
@@ -19,7 +19,8 @@ const label = (value, lang) => (typeof value === "string" ? value : value[lang])
 // ── Mapa: tech key → componente de icono ──────────────────────
 // Mismo set que el resto del sitio (react-icons). Power BI no tiene icono
 // propio ahí: usa uno genérico de gráfico en lugar de un logo descargado;
-// SQL Server, uno genérico de base de datos.
+// SQL Server, uno genérico de base de datos; xUnit y Playwright, uno de prueba
+// y uno de navegador.
 const TECH_ICONS = {
   typescript:  SiTypescript,
   javascript:  FaJs,
@@ -41,6 +42,8 @@ const TECH_ICONS = {
   jira:        SiJira,
   docker:      FaDocker,
   vitest:      SiVitest,
+  xunit:       TbTestPipe,
+  playwright:  TbBrowserCheck,
   git:         SiGit,
 }
 
@@ -64,7 +67,7 @@ const skillCategories = [
       { nombre: "Node.js",    color: "#3c873a", tech: "nodejs" },
       {
         nombre: { es: "C# y .NET", en: "C# & .NET" }, color: "#512bd4", tech: "dotnet",
-        detalle: { es: "APIs web, Blazor, autenticación y despliegue", en: "web APIs, Blazor, authentication and deployment" },
+        detalle: { es: "APIs web, EF Core, Blazor, autenticación y despliegue", en: "web APIs, EF Core, Blazor, authentication and deployment" },
       },
       { nombre: { es: "Firebase (Auth y Firestore)", en: "Firebase (Auth & Firestore)" }, color: "#FFCA28", tech: "firebase" },
       { nombre: "PostgreSQL / Cloud SQL", color: "#336791", tech: "postgresql" },
@@ -94,6 +97,9 @@ const skillCategories = [
       },
       { nombre: "Docker",       color: "#2496ED", tech: "docker"      },
       { nombre: "Vitest",       color: "#6e9f18", tech: "vitest"      },
+      // xUnit y Playwright: las pruebas del backend y de punta a punta de Vitae Tech
+      { nombre: "xUnit",        color: "#7a5cd6", tech: "xunit"       },
+      { nombre: "Playwright",   color: "#2ead33", tech: "playwright"  },
       { nombre: { es: "Jira y metodologías ágiles", en: "Jira & agile methods" }, color: "#2684ff", tech: "jira" },
       { nombre: { es: "Git y GitHub", en: "Git & GitHub" }, color: "#f1502f", tech: "git" },
     ],

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
+import { VITAE } from "../data/vitae"
 
 const source = readFileSync(new URL("../components/Habilidades.jsx", import.meta.url), "utf8")
 const techs = [...source.matchAll(/tech: "(\w+)"/g)].map(([, t]) => t)
@@ -10,7 +11,7 @@ describe("habilidades", () => {
       "typescript", "javascript", "react", "tailwind",
       "nodejs", "dotnet", "firebase", "postgresql", "mysql", "sqlserver", "mongodb",
       "n8n", "agentesia", "apisrest", "postman",
-      "googlecloud", "powerbi", "docker", "vitest", "jira", "git",
+      "googlecloud", "powerbi", "docker", "vitest", "xunit", "playwright", "jira", "git",
     ])
   })
 
@@ -18,6 +19,12 @@ describe("habilidades", () => {
     expect(source).toContain('detalle: { es: "modelado en estrella, DAX y Power Query", en: "star schema modeling, DAX and Power Query" }')
     expect(source).toContain('{ es: "Jira y metodologías ágiles", en: "Jira & agile methods" }')
     expect(source).not.toMatch(/PL-300|Microsoft Certified/)
+  })
+
+  it("EF Core, xUnit y Playwright: respaldados por Vitae Tech, que los nombra", () => {
+    expect(source).toContain('{ es: "APIs web, EF Core, Blazor, autenticación y despliegue", en: "web APIs, EF Core, Blazor, authentication and deployment" }')
+    const vitae = JSON.stringify(VITAE.text)
+    for (const nombre of ["EF Core", "xUnit", "Playwright"]) expect(vitae + VITAE.stack.join(" ")).toContain(nombre)
   })
 
   it("ya no lista HTML y CSS, Vite, Lua ni GitHub por separado", () => {

@@ -32,6 +32,8 @@ export const TECH_COLORS = {
   jira:        '#2684ff',
   docker:      '#2496ED',
   vitest:      '#6e9f18',
+  xunit:       '#7a5cd6',
+  playwright:  '#2ead33',
   git:         '#f1502f',
 }
 
