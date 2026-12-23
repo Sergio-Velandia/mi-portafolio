@@ -4,7 +4,7 @@ import NexusPlantillas from "../assets/nexus-plantillas.webp"
 import NexusAcerca from "../assets/nexus-acerca.webp"
 import NexusEjemplo from "../assets/nexus-ejemplo.webp"
 
-// Proyecto hermano de Moss. Cifras de Moss Nexus v1.0.0 (ver su CHANGELOG):
+// Proyecto hermano de Moss. Cifras de Moss Nexus v1.2.0 (ver su CHANGELOG):
 // 13 plantillas, 9 con el sello «Probado» en n8n 2.43.5 y 4 «Sin probar».
 export const NEXUS = {
   id: "moss-nexus",
@@ -20,7 +20,7 @@ export const NEXUS = {
   text: {
     es: {
       label: "Proyecto personal",
-      status: "Estable · v1.0.0",
+      status: "Estable · v1.2.0",
       title: "Moss Nexus, librería de flujos para n8n",
       intro: "Proyecto hermano de Moss, que viene justo después: en Moss se aprende el porqué; en Nexus se copia el flujo y se usa.",
       heading: "Del problema al flujo en minutos",
@@ -45,7 +45,7 @@ export const NEXUS = {
     },
     en: {
       label: "Personal project",
-      status: "Stable · v1.0.0",
+      status: "Stable · v1.2.0",
       title: "Moss Nexus, an n8n workflow library",
       intro: "Moss's sibling project, right below: Moss is where you learn the why; Nexus is where you copy the workflow and use it.",
       heading: "From problem to workflow in minutes",

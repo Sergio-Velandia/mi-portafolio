@@ -34,28 +34,28 @@ describe.each(Object.entries(PROJECTS))("%s", (_, project) => {
 })
 
 describe("Moss Nexus", () => {
-  it("usa las cifras de la v1.0.0: 13 plantillas, 9 probadas", () => {
+  it("usa las cifras de la v1.2.0: 13 plantillas, 9 probadas", () => {
     const text = JSON.stringify(NEXUS.text)
     expect(text).not.toMatch(/\b14\b/)
-    expect(NEXUS.text.es.status).toBe("Estable · v1.0.0")
+    expect(NEXUS.text.es.status).toBe("Estable · v1.2.0")
     expect(NEXUS.text.es.p2.join("")).toMatch(/9 de las 13 plantillas/)
     expect(NEXUS.text.en.p2.join("")).toMatch(/9 of the 13 templates/)
   })
 })
 
 describe("Moss", () => {
-  it("es estable y presenta sus 5 rutas de aprendizaje", () => {
-    expect(MOSS.text.es.status).toBe("Estable · v1.14.0")
-    expect(MOSS.text.es.intro).toMatch(/5 rutas de aprendizaje/)
+  it("es estable (v1.22.0) y presenta sus 10 rutas de aprendizaje", () => {
+    expect(MOSS.text.es.status).toBe("Estable · v1.22.0")
+    expect(MOSS.text.es.intro).toMatch(/10 rutas de aprendizaje/)
     expect(MOSS.text.es.pilares.map((p) => p.nombre)).toContain("Rutas")
   })
 })
 
 describe("Moss Taste", () => {
-  it("usa las cifras de la v1.1.0: 6 recetas, 390 y 63 pruebas", () => {
-    expect(TASTE.text.es.status).toBe("Estable · v1.1.0")
-    expect(TASTE.text.es.p2.join("")).toMatch(/6 recetas, 390 pruebas de la aplicación y 63 de las reglas/)
-    expect(TASTE.text.en.p2.join("")).toMatch(/6 recipes, 390 application tests and 63 Firestore/)
+  it("usa las cifras de la v1.1.1: 6 recetas, 391 y 63 pruebas", () => {
+    expect(TASTE.text.es.status).toBe("Estable · v1.1.1")
+    expect(TASTE.text.es.p2.join("")).toMatch(/6 recetas, 391 pruebas de la aplicación y 63 de las reglas/)
+    expect(TASTE.text.en.p2.join("")).toMatch(/6 recipes, 391 application tests and 63 Firestore/)
   })
 
   it("avisa en los textos alternativos que las ilustraciones son generadas con IA", () => {

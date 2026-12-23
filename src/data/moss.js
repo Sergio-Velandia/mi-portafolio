@@ -4,8 +4,8 @@ import MossRutas from "../assets/moss-rutas.webp"
 import MossLaboratorio from "../assets/moss-laboratorio.webp"
 import MossHerbario from "../assets/moss-herbario.webp"
 
-// Datos de Moss v1.14.0 (ver su CHANGELOG). Las secciones son las mismas
-// que presenta su página de inicio.
+// Datos de Moss v1.22.0 (ver su CHANGELOG): 10 rutas en content/routes/.
+// Las secciones son las mismas que presenta su página de inicio.
 export const MOSS = {
   id: "moss",
   images: [MossInicio, MossRutas, MossLaboratorio, MossHerbario],
@@ -17,9 +17,9 @@ export const MOSS = {
   text: {
     es: {
       label: "Proyecto personal",
-      status: "Estable · v1.14.0",
+      status: "Estable · v1.22.0",
       title: "Moss, mi jardín digital",
-      intro: "Lo que lo separa de un blog son sus 5 rutas de aprendizaje: recorridos ordenados que juntan guías, demos, retos y artículos para aprender un tema de principio a fin, de n8n a producción o de CSS a interfaces reales.",
+      intro: "Lo que lo separa de un blog son sus 10 rutas de aprendizaje: recorridos ordenados que juntan guías, demos, retos y artículos para aprender un tema de principio a fin, de C# a una API en .NET o de n8n a producción.",
       heading: "Mi “segundo cerebro” técnico",
       p1: "Una biblioteca personal y visual donde guardo, documento, pruebo y reutilizo snippets, componentes, guías y artículos. El conocimiento técnico no debería quedarse enterrado: debería ser fácil de encontrar, probar y conectar.",
       p2: ["Sin base de datos ni backend:", " todo el contenido vive en archivos Markdown y TSX versionados con Git, y la búsqueda se indexa directamente en el navegador."],
@@ -34,7 +34,7 @@ export const MOSS = {
         { label: "Herbario",    alt: "El Herbario de Moss: búsqueda global con filtros por tipo, tecnología y etiqueta" },
       ],
       pilares: [
-        { nombre: "Rutas",          desc: "Recorridos de principio a fin: n8n, frontend, CSS y Tailwind, SQL y publicar un sitio." },
+        { nombre: "Rutas",          desc: "Recorridos de principio a fin: C# y .NET, n8n, Power BI, SQL, Firebase, frontend y publicar un sitio." },
         { nombre: "El Laboratorio", desc: "Componentes y snippets con vista previa en vivo y código copiable." },
         { nombre: "El Manual",      desc: "Documentación, configuraciones y guías que cuesta reconstruir." },
         { nombre: "La Bitácora",    desc: "Blog técnico: aprendizajes, decisiones y errores." },
@@ -44,9 +44,9 @@ export const MOSS = {
     },
     en: {
       label: "Personal project",
-      status: "Stable · v1.14.0",
+      status: "Stable · v1.22.0",
       title: "Moss, my digital garden",
-      intro: "What sets it apart from a blog are its 5 learning paths: ordered journeys that bring together guides, demos, challenges and articles to learn a topic end to end, from n8n to production or from CSS to real interfaces.",
+      intro: "What sets it apart from a blog are its 10 learning paths: ordered journeys that bring together guides, demos, challenges and articles to learn a topic end to end, from C# to a .NET API or from n8n to production.",
       heading: "My technical “second brain”",
       p1: "A personal, visual library where I store, document, test and reuse snippets, components, guides and articles. Technical knowledge shouldn't stay buried: it should be easy to find, try out and connect.",
       p2: ["No database, no backend:", " all content lives in Markdown and TSX files versioned with Git, and search is indexed right in the browser."],
@@ -61,7 +61,7 @@ export const MOSS = {
         { label: "Herbarium",  alt: "Moss Herbarium: global search with filters by type, technology and tag" },
       ],
       pilares: [
-        { nombre: "Paths",          desc: "End-to-end journeys: n8n, frontend, CSS and Tailwind, SQL and shipping a site." },
+        { nombre: "Paths",          desc: "End-to-end journeys: C# and .NET, n8n, Power BI, SQL, Firebase, frontend and shipping a site." },
         { nombre: "The Laboratory", desc: "Components and snippets with live preview and copyable code." },
         { nombre: "The Manual",     desc: "Documentation, configs and guides that are hard to rebuild." },
         { nombre: "The Logbook",    desc: "Technical blog: lessons, decisions and mistakes." },

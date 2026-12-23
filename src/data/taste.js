@@ -4,8 +4,9 @@ import TasteReceta from "../assets/taste-receta.webp"
 import TasteCocina from "../assets/taste-modo-cocina.webp"
 import TasteAcceso from "../assets/taste-acceso.webp"
 
-// Cifras de Moss Taste v1.1.0 (ver su CHANGELOG): 6 recetas, 390 pruebas de la
-// aplicación y 63 de las reglas de Firestore. Es un proyecto familiar: nada de
+// Cifras de Moss Taste v1.1.1: 6 recetas (src/data/recetas), 391 pruebas de la
+// aplicación (npm test en la v1.1.1) y 63 de las reglas de Firestore, que no
+// cambiaron desde la v1.1.0. Es un proyecto familiar: nada de
 // nombres de familiares ni datos personales.
 export const TASTE = {
   id: "moss-taste",
@@ -19,12 +20,12 @@ export const TASTE = {
   text: {
     es: {
       label: "Proyecto personal",
-      status: "Estable · v1.1.0",
+      status: "Estable · v1.1.1",
       title: "Moss Taste, el recetario de la familia",
       intro: "Un proyecto aparte de Moss y Moss Nexus: comparte el apellido, no el tema. Reemplaza los Excel y los cuadernos de la casa.",
       heading: "Cuánto comprar y cuánto cuesta, para las porciones que vayas a servir",
       p1: "Eliges las porciones y la receta recalcula cantidades y costo en pesos: convierte tazas y libras, suma lo que se pierde al pelar, y muestra siempre la fecha del precio. Si un ingrediente no tiene precio, lo dice en vez de contarlo como cero.",
-      p2: ["Probado a fondo:", " 6 recetas, 390 pruebas de la aplicación y 63 de las reglas de Firestore."],
+      p2: ["Probado a fondo:", " 6 recetas, 391 pruebas de la aplicación y 63 de las reglas de Firestore."],
       live: "Ver Moss Taste en vivo",
       github: "Ver código en GitHub",
       gallery: "Capturas de Moss Taste",
@@ -43,12 +44,12 @@ export const TASTE = {
     },
     en: {
       label: "Personal project",
-      status: "Stable · v1.1.0",
+      status: "Stable · v1.1.1",
       title: "Moss Taste, the family cookbook",
       intro: "A separate project from Moss and Moss Nexus: it shares the family name, not the subject. It replaces the household's spreadsheets and notebooks.",
       heading: "How much to buy and what it costs, for the servings you plan to make",
       p1: "Pick the servings and the recipe recalculates quantities and cost in Colombian pesos: it converts cups and pounds, adds what is lost when peeling, and always shows the price date. If an ingredient has no price, it says so instead of counting it as zero.",
-      p2: ["Thoroughly tested:", " 6 recipes, 390 application tests and 63 Firestore rule tests."],
+      p2: ["Thoroughly tested:", " 6 recipes, 391 application tests and 63 Firestore rule tests."],
       live: "Open Moss Taste live",
       github: "View code on GitHub",
       gallery: "Moss Taste screenshots",
