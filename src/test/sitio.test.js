@@ -89,3 +89,10 @@ describe("versión", () => {
     expect(read("README.md")).toContain(`| **${version}** |`)
   })
 })
+
+describe("enlaces a repositorios", () => {
+  it("no enlaza repositorios que no son públicos", () => {
+    const n8n = readFileSync(new URL("../components/N8nProyecto.jsx", import.meta.url), "utf8")
+    expect(n8n).not.toMatch(/github\.com\/Sergio-Velandia\/Test-N8N/)
+  })
+})

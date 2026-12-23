@@ -18,7 +18,6 @@ const TEXT = {
     shotCaption: "Captura real del flujo en n8n",
     shotAlt: "Captura del editor de n8n con los cinco nodos del flujo ejecutados correctamente",
     shotOpen: "Ver captura completa",
-    github: "Ver código en GitHub",
   },
   en: {
     title: "Automation workflow with n8n",
@@ -34,7 +33,6 @@ const TEXT = {
     shotCaption: "Real screenshot of the workflow in n8n",
     shotAlt: "Screenshot of the n8n editor showing the five workflow nodes executed successfully",
     shotOpen: "Open full screenshot",
-    github: "View code on GitHub",
   },
 }
 
@@ -68,15 +66,7 @@ export default function N8nProyecto() {
             <ul className="chips">
               {STACK.map((s) => <li key={s}>{s}</li>)}
             </ul>
-
-            <a
-              href="https://github.com/Sergio-Velandia/Test-N8N"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-proyecto"
-            >
-              {t.github}
-            </a>
+            {/* Sin botón al código: el repositorio Test-N8N no es público */}
           </div>
 
           {/* La captura real queda como prueba de que el flujo existe */}
