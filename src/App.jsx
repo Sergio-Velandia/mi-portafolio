@@ -6,6 +6,7 @@ import RobloxProyecto from "./components/RobloxProyecto"
 import Animacion3D from "./components/Animacion3D"
 import Stats from "./components/Stats"
 import N8nProyecto from "./components/N8nProyecto"
+import VitaeTechProject from "./components/VitaeTechProject"
 import MossProject from "./components/MossProject"
 import MossNexusProject from "./components/MossNexusProject"
 import MossTasteProject from "./components/MossTasteProject"
@@ -67,8 +68,9 @@ export default function App() {
         <RobloxProyecto />
         <Animacion3D />
         
-        {/* 5. PROYECTOS DESTACADOS: primero Moss Nexus (el más fuerte hoy), luego Moss,
-            su proyecto hermano, Moss Taste y al final el flujo de n8n. */}
+        {/* 5. PROYECTOS DESTACADOS: primero Vitae Tech (trabajo de grado, .NET y React),
+            luego Moss Nexus, Moss, su proyecto hermano, Moss Taste y al final el flujo de n8n. */}
+        <VitaeTechProject />
         <MossNexusProject />
         <MossProject />
         <MossTasteProject />

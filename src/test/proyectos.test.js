@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
+import { SITES } from "../config/sites"
 import { MOSS } from "../data/moss"
 import { NEXUS } from "../data/nexus"
 import { TASTE } from "../data/taste"
+import { VITAE } from "../data/vitae"
 
-const PROJECTS = { MOSS, NEXUS, TASTE }
+const PROJECTS = { VITAE, MOSS, NEXUS, TASTE }
 
 // Forma de un objeto: claves y longitud de los arreglos, sin los textos
 function shape(value) {
@@ -30,6 +32,34 @@ describe.each(Object.entries(PROJECTS))("%s", (_, project) => {
 
   it("tiene una captura por cada texto alternativo", () => {
     expect(project.images).toHaveLength(es.capturas.length)
+  })
+})
+
+describe("Vitae Tech", () => {
+  const vitae = readFileSync(new URL("../data/vitae.js", import.meta.url), "utf8")
+
+  it("está en desarrollo, v0.4.0, como trabajo de grado", () => {
+    expect([VITAE.text.es.status, VITAE.text.es.label]).toEqual(["En desarrollo · v0.4.0", "Trabajo de grado"])
+    expect([VITAE.text.en.status, VITAE.text.en.label]).toEqual(["In development · v0.4.0", "Degree project"])
+  })
+
+  it("no tiene sitio en vivo: solo enlaza el código y no cuenta como sitio publicado", () => {
+    expect(VITAE.liveUrl).toBeUndefined()
+    expect(VITAE.text.es.live).toBeUndefined()
+    expect(VITAE.repoUrl).toBe("https://github.com/Sergio-Velandia/Vitae-Tech")
+    expect(Object.values(SITES).join(" ")).not.toMatch(/vitae/i)
+  })
+
+  it("dice «más de 550 pruebas» y deja la fuente de la cifra", () => {
+    expect(VITAE.text.es.pilares.map((p) => p.nombre)).toContain("Más de 550 pruebas")
+    expect(VITAE.text.en.pilares.map((p) => p.nombre)).toContain("Over 550 tests")
+    expect(vitae).toContain("docs/guia-de-estudio.md, sección 8")
+    expect(301 + 245 + 13).toBe(559)
+  })
+
+  it("la primera captura es la hoja de vida del equipo y no menciona una licencia", () => {
+    expect(VITAE.text.es.capturas[0].label).toBe("Hoja de vida")
+    expect(JSON.stringify(VITAE.text)).not.toMatch(/licencia|license|MIT/i)
   })
 })
 

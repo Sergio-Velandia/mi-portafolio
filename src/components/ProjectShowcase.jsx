@@ -3,14 +3,15 @@ import "../App.css"
 import { useLang } from "../i18n"
 
 // Sección de proyecto con galería de capturas, texto, chips, enlaces y
-// cuatro tarjetas de "pilares". La usan Moss y Moss Nexus: cada uno pasa
-// sus propios datos (textos en { es, en }, imágenes y proporción).
+// cuatro tarjetas de "pilares". La usan Vitae Tech, Moss Nexus, Moss y Moss
+// Taste: cada uno pasa sus propios datos (textos en { es, en }, imágenes y
+// proporción). Sin liveUrl (un proyecto sin sitio en vivo) solo se enlaza el código.
 //
 // project = {
 //   id, variant?,                      // id de la sección y modificador de estilo
 //   images: [src…], width, height,     // capturas (todas con el mismo tamaño)
-//   stack: [...], liveUrl, repoUrl,
-//   text: { es: {...}, en: {...} }     // label, status?, title, intro?, heading, p1, p2, live,
+//   stack: [...], liveUrl?, repoUrl,
+//   text: { es: {...}, en: {...} }     // label, status?, title, intro?, heading, p1, p2, live?,
 // }                                    // github, gallery, view, capturas[], pilares[]
 export default function ProjectShowcase({ project }) {
   const [activa, setActiva] = useState(0)
@@ -80,9 +81,11 @@ export default function ProjectShowcase({ project }) {
               </ul>
 
               <div className="moss-links">
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-proyecto">
-                  {t.live}
-                </a>
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-proyecto">
+                    {t.live}
+                  </a>
+                )}
                 <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn-proyecto">
                   {t.github}
                 </a>
