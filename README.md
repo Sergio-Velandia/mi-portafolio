@@ -10,7 +10,7 @@ Mi carta de presentación como desarrollador: quién soy, qué he construido y c
 
 | Versión | Estado | Última revisión |
 |---|---|---|
-| **1.10.0** | En mantenimiento | 24 de diciembre de 2026 |
+| **1.10.1** | En mantenimiento | 24 de diciembre de 2026 |
 
 Los cambios de cada versión están en el [CHANGELOG](./CHANGELOG.md) y los pendientes, en el [ROADMAP](./ROADMAP.md).
 

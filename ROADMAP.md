@@ -11,7 +11,6 @@ Pendientes del portafolio, ordenados por prioridad. Lo hecho se registra en el [
 ## Prioridad media
 
 - **Hallazgo de axe anterior a la pantalla de entrada.** Los bloques de código en móvil (`scrollable-region-focusable`, 2 nodos).
-- **Hero en pantallas bajas.** Con unos 630 px de alto, «Hola, bienvenido» se monta sobre «Portafolio 2026». No pasa a 900 px. En teléfonos (375 px) el saludo se monta sobre el logo «SV» de la barra. Revisar el posicionamiento del saludo.
 - **Botón flotante «volver arriba»** se superpone al botón «Arriba» del pie al final de la página. Dejar uno solo.
 
 ## Prioridad baja

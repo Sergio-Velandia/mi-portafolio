@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.10.1] - 2026-12-24
+
+### Corregido
+- «Hola, bienvenido» ya no se monta sobre el logo «SV» en celulares y tabletas, ni sobre «Portafolio 2026» en pantallas de unos 630 px de alto: el saludo va arriba del hero, bajo la barra, y si la pantalla es baja el hero crece en lugar de encimar el contenido.
+
 ## [1.10.0] - 2026-12-24
 
 ### Añadido
@@ -210,7 +215,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.3...v1.10.0
 [1.9.3]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.1...v1.9.2
