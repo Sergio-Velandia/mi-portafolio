@@ -251,15 +251,17 @@ header {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 64px 72px;
+  padding: 120px 64px 72px;
   position: relative;
   z-index: 2;
 }
 
+/* El saludo va en el flujo, no en posición absoluta: arriba, bajo la barra,
+   y con un mínimo de 32 px antes del resto. Si la pantalla es baja, el hero
+   crece en lugar de montar el contenido sobre el saludo. */
 .hero-greeting {
-  position: absolute;
-  top: 120px;
-  left: 64px;
+  margin-bottom: auto;
+  padding-bottom: 32px;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
@@ -1329,7 +1331,9 @@ a.stat-site:hover { border-color: var(--accent); color: var(--accent-soft); }
   header { grid-template-columns: minmax(0, 1fr); }
   .hero-right { display: none; }
   .hero-left { padding: 120px 36px 80px; justify-content: center; }
-  .hero-greeting { top: 40px; left: 36px; }
+  /* Con el saludo arriba, este margen reparte el espacio libre y mantiene
+     el contenido centrado debajo de él, como antes. */
+  .hero-cta { margin-bottom: auto; }
 
   .sobre-mi, .habilidades, .n8n, .moss, .certificaciones,
   .contacto, .roblox-proyecto, .stats-section { padding: 100px 36px; }

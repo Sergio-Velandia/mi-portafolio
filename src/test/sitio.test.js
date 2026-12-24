@@ -116,3 +116,12 @@ describe("enfoque del perfil", () => {
     expect(read("index.html")).toContain(`<title>${META.es.title}</title>`)
   })
 })
+
+describe("hero", () => {
+  it("el saludo va en el flujo, no en posición absoluta (se montaba sobre el logo y el eyebrow)", () => {
+    const css = read("src/App.css")
+    const reglas = [...css.matchAll(/\.hero-greeting\s*\{([^}]*)\}/g)].map((m) => m[1])
+    expect(reglas.length).toBeGreaterThan(0)
+    for (const r of reglas) expect(r).not.toMatch(/position:\s*absolute|top:/)
+  })
+})
