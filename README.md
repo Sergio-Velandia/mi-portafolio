@@ -10,7 +10,7 @@ Mi carta de presentación como desarrollador: quién soy, qué he construido y c
 
 | Versión | Estado | Última revisión |
 |---|---|---|
-| **1.9.3** | En mantenimiento | 23 de diciembre de 2026 |
+| **1.10.0** | En mantenimiento | 24 de diciembre de 2026 |
 
 Los cambios de cada versión están en el [CHANGELOG](./CHANGELOG.md) y los pendientes, en el [ROADMAP](./ROADMAP.md).
 
@@ -20,6 +20,7 @@ Las cifras y versiones de cada uno están en el sitio y en su propio repositorio
 
 - **Videojuego multijugador en Roblox:** experiencia profesional, en Lua y Roblox Studio.
 - **Animación 3D:** experiencia profesional como animador independiente, con Blender, Python y MCP.
+- **[Vitae Tech](https://github.com/Sergio-Velandia/Vitae-Tech):** mi trabajo de grado, la hoja de vida de cada equipo de cómputo, con ASP.NET Core, PostgreSQL y React. En desarrollo; todavía sin sitio en vivo.
 - **[Moss Nexus](https://sergio-velandia.dev/Moss-Nexus/):** librería de flujos de n8n listos para copiar. [Repo](https://github.com/Sergio-Velandia/Moss-Nexus)
 - **[Moss](https://sergio-velandia.dev/Moss/):** mi jardín digital, con rutas de aprendizaje. [Repo](https://github.com/Sergio-Velandia/Moss)
 - **[Moss Taste](https://sergio-velandia.dev/Moss-Taste/):** el recetario de la familia, con cantidades y costo por porciones. [Repo](https://github.com/Sergio-Velandia/Moss-Taste)
@@ -49,7 +50,7 @@ npm run dev        # http://localhost:5173/mi-portafolio/
 
 Solo lo que no se deduce de los nombres:
 
-- `src/data/`: textos y capturas de Moss Nexus, Moss y Moss Taste, los certificados, los periodos de experiencia y `cifras.js`, que calcula las cifras de «Mi trayectoria en números» (ninguna se escribe a mano).
+- `src/data/`: textos y capturas de Vitae Tech, Moss Nexus, Moss y Moss Taste, los certificados, los periodos de experiencia y `cifras.js`, que calcula las cifras de «Mi trayectoria en números» (ninguna se escribe a mano).
 - `src/config/sites.js`: las URLs de los proyectos, en un solo lugar.
 - `src/entrada.css`: estilos de la pantalla de entrada, que crea un script en línea de `index.html`, sin React.
 - `privacidad/` y `terminos/`: páginas legales en HTML estático.

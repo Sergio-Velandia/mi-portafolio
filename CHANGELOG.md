@@ -6,6 +6,20 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.10.0] - 2026-12-24
+
+### Añadido
+- **Vitae Tech**, mi trabajo de grado (en desarrollo, v0.4.0), como primer proyecto destacado: cuatro capturas con datos ficticios, empezando por la hoja de vida del equipo, y sus ideas principales (cada empresa ve solo lo suyo, historial que no se borra, más de 550 pruebas, PDF y QR). Solo enlaza al código: aún no tiene sitio en vivo. El enlace «Proyectos» del menú lleva a esta sección.
+- Habilidades **xUnit** y **Playwright**, y EF Core en el detalle de «C# y .NET», respaldadas por Vitae Tech.
+
+### Cambiado
+- Hero, «Sobre mí», título, descripción y vista previa (Open Graph y Twitter) en español e inglés: desarrollador full-stack con C#, ASP.NET Core, PostgreSQL, React y TypeScript; después, automatización con n8n y datos con Power BI. La imagen de vista previa usa el nombre completo y muestra Vitae Tech y Moss Nexus.
+- Moss Nexus v1.2.0, Moss v1.22.0 (10 rutas) y Moss Taste v1.1.1 (391 pruebas de la aplicación), al día con sus repositorios.
+- El texto girado del hero se ancla arriba de la columna derecha para no montarse sobre «Ubicación», y en pantallas de hasta 400 px el subtítulo del hero es un poco más pequeño para que cada frase quepa en una línea.
+
+### Eliminado
+- El botón al repositorio Test-N8N, que ya no es público.
+
 ## [1.9.3] - 2026-12-23
 
 ### Cambiado
@@ -196,7 +210,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.3...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.3...v1.10.0
 [1.9.3]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.0...v1.9.1
