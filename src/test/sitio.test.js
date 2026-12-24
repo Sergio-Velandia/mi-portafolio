@@ -96,3 +96,23 @@ describe("enlaces a repositorios", () => {
     expect(n8n).not.toMatch(/github\.com\/Sergio-Velandia\/Test-N8N/)
   })
 })
+
+describe("enfoque del perfil", () => {
+  const textos = ["src/App.jsx", "src/components/Header.jsx", "src/components/SobreMi.jsx", "src/i18n.js", "index.html"]
+    .map(read).join("\n")
+
+  it("no dice que busca práctica ni contrato de aprendizaje", () => {
+    expect(textos).not.toMatch(/práctica|aprendiz|\bSENA\b|internship|apprentice/i)
+  })
+
+  it("nombra primero .NET y React, y después n8n y Power BI", () => {
+    for (const lang of LANGS) {
+      const d = META[lang].description
+      const pos = ["C#", "ASP.NET Core", "PostgreSQL", "React", "TypeScript", "n8n", "Power BI"].map((x) => d.indexOf(x))
+      expect(pos.every((p) => p >= 0)).toBe(true)
+      expect([...pos].sort((a, b) => a - b)).toEqual(pos)
+      expect(d).toMatch(/Vitae Tech/)
+    }
+    expect(read("index.html")).toContain(`<title>${META.es.title}</title>`)
+  })
+})

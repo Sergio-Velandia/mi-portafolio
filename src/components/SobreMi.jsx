@@ -3,14 +3,14 @@ import { useLang } from "../i18n"
 
 const TEXT = {
   es: {
-    title: ["Ingeniería de software", "aplicada al flujo de trabajo."],
-    p1: "¡Hola! Soy Sergio, desarrollador Full-Stack en formación. Construyo aplicaciones web completas con React, Node.js y bases de datos modernas, y me especializo en conectar el desarrollo tradicional con la automatización e integración de Inteligencia Artificial.",
-    p2: ["Explorando el mundo de la automatización de flujos con ", " y la integración de IA en aplicaciones reales."],
+    title: ["De la base de datos", "a la pantalla."],
+    p1: "¡Hola! Soy Sergio, desarrollador Full-Stack junior y estudiante de último semestre de Tecnología en Desarrollo de Software. Desarrollo APIs con C#, ASP.NET Core y Entity Framework Core sobre PostgreSQL, y las aplicaciones web que las usan con React y TypeScript.",
+    p2: ["Trabajo por fases, con pruebas y documentación. También automatizo procesos con ", " y analizo datos con SQL y Power BI."],
   },
   en: {
-    title: ["Software engineering", "applied to real workflows."],
-    p1: "Hi! I'm Sergio, a Full-Stack developer in training. I build complete web applications with React, Node.js and modern databases, and I focus on connecting traditional development with automation and Artificial Intelligence integration.",
-    p2: ["Currently exploring workflow automation with ", " and bringing AI into real-world applications."],
+    title: ["From the database", "to the screen."],
+    p1: "Hi! I'm Sergio, a junior Full-Stack developer and final-semester Software Development student. I build APIs with C#, ASP.NET Core and Entity Framework Core on PostgreSQL, and the React and TypeScript web apps that use them.",
+    p2: ["I work in phases, with tests and documentation. I also automate processes with ", " and analyze data with SQL and Power BI."],
   },
 }
 

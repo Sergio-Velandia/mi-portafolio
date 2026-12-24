@@ -16,15 +16,15 @@ export const STORAGE_KEY = "portfolio-lang"
 
 export const META = {
   es: {
-    title: "Sergio Velandia — Desarrollador Web & Automatizaciones",
+    title: "Sergio Velandia — Desarrollador Full-Stack .NET y React",
     description:
-      "Desarrollador web y de automatizaciones en Colombia. Creador de Moss Nexus (flujos de n8n probados) y Moss (jardín digital con rutas de aprendizaje).",
+      "Desarrollador full-stack en Colombia: C#, ASP.NET Core, PostgreSQL, React y TypeScript, además de n8n y Power BI. Creador de Vitae Tech y Moss Nexus.",
     top: "Volver arriba",
   },
   en: {
-    title: "Sergio Velandia — Web Developer & Automation",
+    title: "Sergio Velandia — Full-Stack Developer, .NET and React",
     description:
-      "Web and automation developer based in Colombia. Creator of Moss Nexus (tested n8n workflows) and Moss (a digital garden with learning paths).",
+      "Full-stack developer based in Colombia: C#, ASP.NET Core, PostgreSQL, React and TypeScript, plus n8n and Power BI. Creator of Vitae Tech and Moss Nexus.",
     top: "Back to top",
   },
 }

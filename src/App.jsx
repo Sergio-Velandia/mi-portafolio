@@ -22,16 +22,16 @@ import "./App.css"
 // Frases del typewriter del hero (ver Header.jsx id="hero-subtitle")
 const HERO_PHRASES = {
   es: [
-    "Desarrollador Web Full Stack",
-    "Automatización con n8n e IA",
-    "React, Node.js, bases de datos y n8n",
-    "Automatización inteligente para tu negocio.",
+    "Desarrollador Full-Stack · .NET y React",
+    "APIs con C#, ASP.NET Core y PostgreSQL",
+    "Interfaces con React y TypeScript",
+    "Automatización con n8n y datos con Power BI",
   ],
   en: [
-    "Full Stack Web Developer",
-    "Automation with n8n and AI",
-    "React, Node.js, databases and n8n",
-    "Smart automation for your business.",
+    "Full-Stack Developer · .NET and React",
+    "APIs with C#, ASP.NET Core and PostgreSQL",
+    "Front ends with React and TypeScript",
+    "Automation with n8n, data with Power BI",
   ],
 }
 
@@ -52,7 +52,7 @@ export default function App() {
       <FloatingIcons />
       <Header />
       <main>
-        {/* 1. EL GANCHO: Quién eres y qué buscas (Contrato SENA) */}
+        {/* 1. EL GANCHO: quién eres y en qué trabajas */}
         <SobreMi />
         
         {/* 2. LA AUTORIDAD: ¡Tus credenciales pesadas (IBM, Google, n8n)! 

@@ -396,11 +396,14 @@ header {
 
 .hero-right-sub { font-size: 0.8rem; color: var(--text-muted); margin: 20px 0 28px; }
 
+/* Gira desde su esquina superior izquierda: queda pegado al borde derecho y
+   crece hacia abajo desde arriba, sin importar su largo en cada idioma. */
 .hero-right-rotated {
   position: absolute;
-  top: 44%;
-  right: -52px;
-  transform: translateY(-50%) rotate(90deg);
+  top: 116px;
+  left: calc(100% - 10px);
+  transform-origin: 0 0;
+  transform: rotate(90deg);
   font-size: 0.66rem;
   letter-spacing: 0.2em;
   color: var(--text-muted);
@@ -1370,6 +1373,9 @@ a.stat-site:hover { border-color: var(--accent); color: var(--accent-soft); }
 
 @media (max-width: 400px) {
   .stats-grid { grid-template-columns: 1fr; }
+  /* Las frases del typewriter deben caber en una línea desde 360 px:
+     si saltan, el hero cambia de alto mientras se escriben. */
+  .hero-desc { font-size: 0.9rem; }
 
 }
 main, footer { position: relative; z-index: 10; }
