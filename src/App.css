@@ -1411,14 +1411,16 @@ a.stat-site:hover { border-color: var(--accent); color: var(--accent-soft); }
 
   .roblox-card-top, .roblox-features, .roblox-code-col, .roblox-footer { padding: 28px 20px; }
 
-  .stats-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  /* Dos columnas solo si cada una tiene 260 px: la tarjeta más ancha
+     (13 cuadros de n8n en fila) necesita 257. Con «1fr 1fr» desbordaba
+     la página entre 401 y 575 px, y en celular dejaba el menú fuera. */
+  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 
   .form-row { grid-template-columns: 1fr; }
   .form-footer { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 400px) {
-  .stats-grid { grid-template-columns: 1fr; }
   /* Las frases del typewriter deben caber en una línea desde 360 px:
      si saltan, el hero cambia de alto mientras se escriben. */
   .hero-desc { font-size: 0.9rem; }
@@ -1515,10 +1517,11 @@ main, footer { position: relative; z-index: 10; }
     flex-direction: column;
     gap: 0;
     padding: 8px 24px 20px;
-    background: rgba(10, 10, 9, 0.97);
+    /* Sólido: con transparencia se veía el texto del hero detrás de los enlaces */
+    background: var(--bg-base);
     border-bottom: 1px solid var(--border);
   }
-  .site-nav.menu-open { background: rgba(10, 10, 9, 0.97); }
+  .site-nav.menu-open { background: var(--bg-base); }
   .site-nav.menu-open .nav-links { display: flex; }
   .nav-links a { display: flex; align-items: center; min-height: 48px; font-size: 1rem; }
   .nav-links a::after { display: none; }

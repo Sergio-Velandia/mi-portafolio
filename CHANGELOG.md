@@ -15,6 +15,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Cambiado
 - `src/data/contribucion.js` es ahora una lista: sumar un aporte es añadir un objeto.
 
+### Corregido
+- El menú abierto en celular tiene fondo sólido: con la transparencia anterior se veía el texto del inicio detrás de los enlaces.
+- En pantallas de 401 a 575 px (muchos celulares de 412 a 430 px), las tarjetas de «Mi trayectoria en números» iban en dos columnas demasiado estrechas y desbordaban la página: el navegador alejaba la vista y el botón del menú quedaba fuera de la pantalla. Ahora solo van en dos columnas si caben.
+
 ### Eliminado
 - La tarjeta de la contribución al final de los proyectos (1.11.0): la reemplaza la nueva sección.
 
