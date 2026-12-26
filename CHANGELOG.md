@@ -6,6 +6,18 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.12.0] - 2026-12-25
+
+### Añadido
+- Sección **«Open source»** («Aportes a otros proyectos»), entre Experiencia y Proyectos, con su enlace en el menú. Muestra los aportes revisados e integrados por el autor de cada proyecto, del más reciente al más antiguo, en tarjetas horizontales: repositorio, fecha y estado «Integrado»; qué hice y las tecnologías; y los enlaces. En celular, todo en una columna.
+- Primer aporte: el ejemplo para ASP.NET Core y .NET 10 de agents-md-pack, con el enlace al pull request y a la entrada de la bitácora de Moss que cuenta cómo fue.
+
+### Cambiado
+- `src/data/contribucion.js` es ahora una lista: sumar un aporte es añadir un objeto.
+
+### Eliminado
+- La tarjeta de la contribución al final de los proyectos (1.11.0): la reemplaza la nueva sección.
+
 ## [1.11.0] - 2026-12-25
 
 ### Añadido
@@ -223,7 +235,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.11.0...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.1...v1.11.0
 [1.10.1]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.3...v1.10.0

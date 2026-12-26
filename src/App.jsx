@@ -10,7 +10,7 @@ import VitaeTechProject from "./components/VitaeTechProject"
 import MossProject from "./components/MossProject"
 import MossNexusProject from "./components/MossNexusProject"
 import MossTasteProject from "./components/MossTasteProject"
-import ContribucionOpenSource from "./components/ContribucionOpenSource"
+import OpenSource from "./components/OpenSource"
 import Certificaciones from "./components/Certificaciones"
 import Contacto from "./components/Contacto"
 import Footer from "./components/Footer"
@@ -68,16 +68,17 @@ export default function App() {
             y animación 3D independiente (ene–jul 2026). */}
         <RobloxProyecto />
         <Animacion3D />
+
+        {/* 4b. OPEN SOURCE: aportes a proyectos ajenos, integrados por sus autores. */}
+        <OpenSource />
         
         {/* 5. PROYECTOS DESTACADOS: primero Vitae Tech (trabajo de grado, .NET y React),
-            luego Moss Nexus, Moss, su proyecto hermano, Moss Taste y al final el flujo de n8n.
-            Después, más pequeña, la contribución open source (no es un proyecto propio). */}
+            luego Moss Nexus, Moss, su proyecto hermano, Moss Taste y al final el flujo de n8n. */}
         <VitaeTechProject />
         <MossNexusProject />
         <MossProject />
         <MossTasteProject />
         <N8nProyecto />
-        <ContribucionOpenSource />
         
         {/* 8. EXTRAS VISUALES: Para relajar la vista y mostrar constancia. */}
         <Stats />

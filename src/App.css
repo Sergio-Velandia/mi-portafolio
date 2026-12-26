@@ -627,15 +627,44 @@ header {
 .n8n-inner { max-width: 1100px; margin: 0 auto; }
 .n8n-header { margin-bottom: 64px; }
 
-/* Contribución open source: tarjeta compacta tras el flujo de n8n, con su
-   mismo fondo para leerse como un anexo de los proyectos, no como uno más. */
-.contribucion { padding: 0 60px 140px; background: var(--bg-base); position: relative; }
-.contribucion-inner { max-width: 1100px; margin: 0 auto; }
-.contribucion-card { max-width: 760px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; }
-.contribucion-card h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--text-primary); }
-.contribucion-card h2 span { white-space: nowrap; } /* el nombre del repo no se parte en el guion */
-.contribucion-card .tec { margin: 8px 0 16px; }
-.contribucion-texto { font-size: 0.92rem; font-weight: 300; line-height: 1.7; color: var(--text-secondary); margin-bottom: 22px; }
+/* ============================================================
+   OPEN SOURCE: aportes a proyectos ajenos
+   ============================================================
+   Va tras la experiencia, con su mismo fondo elevado. Una tarjeta
+   horizontal por aporte: identidad (repo, fecha, estado) · qué hice
+   y tecnologías · enlaces. Más baja que un proyecto y sin capturas. */
+.os { padding: 140px 60px; background: var(--bg-raised); position: relative; }
+.os-inner { max-width: 1100px; margin: 0 auto; }
+.os-header { margin-bottom: 56px; }
+.os-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.os-aporte {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur-base) ease;
+}
+.os-aporte:hover { border-color: var(--border-accent); }
+.os-id { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-right: 32px; border-right: 1px solid var(--border); }
+.os-id h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: var(--text-primary); }
+.os-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 0.78rem; color: var(--text-muted); }
+.os-estado { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid rgba(58, 211, 137, 0.35); border-radius: 999px; color: var(--status-live); font-size: 0.72rem; font-weight: 500; }
+.os-estado::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--status-live); }
+.os-desc { font-size: 0.92rem; font-weight: 300; line-height: 1.7; color: var(--text-secondary); margin-bottom: 14px; text-wrap: pretty; }
+.os-cuerpo .chips { margin: 0; }
+.os-links { display: flex; flex-direction: column; gap: 10px; }
+.os-links .btn-proyecto { justify-content: center; }
+
+@media (max-width: 960px) {
+  /* En una columna: la identidad arriba, separada por una línea */
+  .os-aporte { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .os-id { padding: 0 0 18px; border-right: none; border-bottom: 1px solid var(--border); }
+  .os-links { flex-direction: row; flex-wrap: wrap; }
+}
 
 /* ── Flujo animado: el "momento" del sitio ─────────────────────
    Recrea el canvas de n8n (fondo de puntos, nodos, conexiones).
@@ -1347,7 +1376,7 @@ a.stat-site:hover { border-color: var(--accent); color: var(--accent-soft); }
 
   .sobre-mi, .habilidades, .n8n, .moss, .certificaciones,
   .contacto, .roblox-proyecto, .stats-section { padding: 100px 36px; }
-  .contribucion { padding: 0 36px 100px; }
+  .os { padding: 100px 36px; }
 
   .sobre-mi-inner { grid-template-columns: 1fr; gap: 40px; }
   .sobre-mi-heading { position: static; }
@@ -1368,8 +1397,8 @@ a.stat-site:hover { border-color: var(--accent); color: var(--accent-soft); }
 
   .sobre-mi, .habilidades, .n8n, .moss, .certificaciones,
   .contacto, .roblox-proyecto, .stats-section { padding: 80px 24px; }
-  .contribucion { padding: 0 24px 80px; }
-  .contribucion-card { padding: 28px 22px; }
+  .os { padding: 80px 24px; }
+  .os-aporte { padding: 24px 22px; }
 
   .sobre-mi-card { padding: 32px 24px; }
   .n8n-info { padding: 36px 28px; }
