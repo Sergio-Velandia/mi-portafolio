@@ -627,6 +627,16 @@ header {
 .n8n-inner { max-width: 1100px; margin: 0 auto; }
 .n8n-header { margin-bottom: 64px; }
 
+/* Contribución open source: tarjeta compacta tras el flujo de n8n, con su
+   mismo fondo para leerse como un anexo de los proyectos, no como uno más. */
+.contribucion { padding: 0 60px 140px; background: var(--bg-base); position: relative; }
+.contribucion-inner { max-width: 1100px; margin: 0 auto; }
+.contribucion-card { max-width: 760px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; }
+.contribucion-card h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--text-primary); }
+.contribucion-card h2 span { white-space: nowrap; } /* el nombre del repo no se parte en el guion */
+.contribucion-card .tec { margin: 8px 0 16px; }
+.contribucion-texto { font-size: 0.92rem; font-weight: 300; line-height: 1.7; color: var(--text-secondary); margin-bottom: 22px; }
+
 /* ── Flujo animado: el "momento" del sitio ─────────────────────
    Recrea el canvas de n8n (fondo de puntos, nodos, conexiones).
    Al entrar en pantalla (.is-running) cada paso se enciende con
@@ -1337,6 +1347,7 @@ a.stat-site:hover { border-color: var(--accent); color: var(--accent-soft); }
 
   .sobre-mi, .habilidades, .n8n, .moss, .certificaciones,
   .contacto, .roblox-proyecto, .stats-section { padding: 100px 36px; }
+  .contribucion { padding: 0 36px 100px; }
 
   .sobre-mi-inner { grid-template-columns: 1fr; gap: 40px; }
   .sobre-mi-heading { position: static; }
@@ -1357,6 +1368,8 @@ a.stat-site:hover { border-color: var(--accent); color: var(--accent-soft); }
 
   .sobre-mi, .habilidades, .n8n, .moss, .certificaciones,
   .contacto, .roblox-proyecto, .stats-section { padding: 80px 24px; }
+  .contribucion { padding: 0 24px 80px; }
+  .contribucion-card { padding: 28px 22px; }
 
   .sobre-mi-card { padding: 32px 24px; }
   .n8n-info { padding: 36px 28px; }

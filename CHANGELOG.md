@@ -6,6 +6,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.11.0] - 2026-12-25
+
+### Añadido
+- **Contribución open source: agents-md-pack.** Una tarjeta compacta después de los proyectos, en español e inglés, con el ejemplo de guía para ASP.NET Core y .NET 10 que escribí para esa librería pública de archivos AGENTS.md (diciembre de 2026) y el enlace al pull request integrado. No se presenta como proyecto propio ni cuenta en «Proyectos publicados».
+
+### Cambiado
+- El CV del botón «Descargar CV» es la versión del 25 de diciembre de 2026, que suma esa contribución. Sigue sin teléfono, con el correo del dominio.
+
 ## [1.10.1] - 2026-12-24
 
 ### Corregido
@@ -215,7 +223,8 @@ Portafolio más directo: menos secciones y cifras calculadas.
 
 > Las versiones anteriores a 1.0.1 no se registraron en este archivo; su detalle está en el historial de commits del repositorio.
 
-[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.1...HEAD
+[Sin publicar]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.1...v1.11.0
 [1.10.1]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.3...v1.10.0
 [1.9.3]: https://github.com/Sergio-Velandia/mi-portafolio/compare/v1.9.2...v1.9.3

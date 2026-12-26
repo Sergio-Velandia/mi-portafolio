@@ -10,6 +10,7 @@ import VitaeTechProject from "./components/VitaeTechProject"
 import MossProject from "./components/MossProject"
 import MossNexusProject from "./components/MossNexusProject"
 import MossTasteProject from "./components/MossTasteProject"
+import ContribucionOpenSource from "./components/ContribucionOpenSource"
 import Certificaciones from "./components/Certificaciones"
 import Contacto from "./components/Contacto"
 import Footer from "./components/Footer"
@@ -69,12 +70,14 @@ export default function App() {
         <Animacion3D />
         
         {/* 5. PROYECTOS DESTACADOS: primero Vitae Tech (trabajo de grado, .NET y React),
-            luego Moss Nexus, Moss, su proyecto hermano, Moss Taste y al final el flujo de n8n. */}
+            luego Moss Nexus, Moss, su proyecto hermano, Moss Taste y al final el flujo de n8n.
+            Después, más pequeña, la contribución open source (no es un proyecto propio). */}
         <VitaeTechProject />
         <MossNexusProject />
         <MossProject />
         <MossTasteProject />
         <N8nProyecto />
+        <ContribucionOpenSource />
         
         {/* 8. EXTRAS VISUALES: Para relajar la vista y mostrar constancia. */}
         <Stats />
